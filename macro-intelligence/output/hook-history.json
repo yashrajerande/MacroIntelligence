@@ -1,20 +1,6 @@
 {
   "entries": [
     {
-      "date": "15 OCT 2026",
-      "verdict_line": "Euro Stoxx 50 at a 100th-percentile 6,190 while India's affordability index hits its worst-ever 10.9× — global equities pricing recovery as domestic housing prices out its own buyers.",
-      "themes": [
-        "real_estate"
-      ],
-      "slugs": [
-        "euro_stoxx50",
-        "affordability_index",
-        "us_10y_treasury",
-        "office_absorption",
-        "retail_mall_vacancy"
-      ]
-    },
-    {
       "date": "16 NOV 2026",
       "verdict_line": "US 10Y at 5.1% yield — a 93rd-percentile print rising four of the last five months — is the rate that reprices every EM carry trade India benefits from.",
       "themes": [],
@@ -387,6 +373,22 @@
         "bank_nifty",
         "india_vix",
         "deposit_growth"
+      ]
+    },
+    {
+      "date": "29 NOV 2026",
+      "verdict_line": "GST at ₹2,31,290 cr / month — a 90th-percentile record — but fuel inflation at 22.93% YoY is quietly taxing the same consumption it celebrates.",
+      "themes": [
+        "inflation",
+        "consumption"
+      ],
+      "slugs": [
+        "inr_usd",
+        "us_10y_treasury",
+        "airline_pax",
+        "sip_accounts",
+        "boj_rate",
+        "fuel_inflation"
       ]
     },
     {

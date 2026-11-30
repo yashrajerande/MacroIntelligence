@@ -1,11 +1,6 @@
 {
   "history": [
     {
-      "date": "2026-09-27",
-      "theme": "OIL / COMMODITY RISK",
-      "title": "Fuel Inflation Spike Threatens RBI Comfort"
-    },
-    {
       "date": "2026-09-28",
       "theme": "OIL / COMMODITY RISK",
       "title": "Fuel Inflation Spike Threatens RBI Credibility"
@@ -299,6 +294,11 @@
       "date": "2026-11-29",
       "theme": "OIL / COMMODITY RISK",
       "title": "Fuel Inflation at 95th Percentile Extreme"
+    },
+    {
+      "date": "2026-11-30",
+      "theme": "OIL / COMMODITY RISK",
+      "title": "Fuel Inflation at 95th Percentile, Import Bill Swelling"
     }
   ]
 }

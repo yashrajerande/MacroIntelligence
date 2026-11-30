@@ -1,18 +1,6 @@
 {
   "entries": [
     {
-      "date": "16 NOV 2026",
-      "verdict_line": "US 10Y at 5.1% yield — a 93rd-percentile print rising four of the last five months — is the rate that reprices every EM carry trade India benefits from.",
-      "themes": [],
-      "slugs": [
-        "us_10y_treasury",
-        "inr_usd",
-        "boj_rate",
-        "mf_avg_aum",
-        "nfo_collections"
-      ]
-    },
-    {
       "date": "16 OCT 2026",
       "verdict_line": "Nikkei at a 10-year-high 64,426 while BOJ holds its highest rate in a decade at 1.25% p.a. — the yen carry unwind that nobody has priced is India's next liquidity shock.",
       "themes": [
@@ -404,6 +392,20 @@
         "nfo_collections",
         "us_pmi_composite",
         "fuel_inflation"
+      ]
+    },
+    {
+      "date": "30 NOV 2026",
+      "verdict_line": "SIP inflows at a 94th-percentile ₹32,160 cr / month but YoY growth slowing to 8.9% — the retail bid is plateauing precisely when FIIs are net sellers.",
+      "themes": [
+        "flows"
+      ],
+      "slugs": [
+        "inr_usd",
+        "us_10y_treasury",
+        "sip_inflows",
+        "airline_pax",
+        "sip_accounts"
       ]
     },
     {

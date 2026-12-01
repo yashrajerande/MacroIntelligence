@@ -1,0 +1,754 @@
+{
+  "data": {
+    "window_start": "2026-11-01",
+    "window_end": "2026-12-01",
+    "findings": [
+      {
+        "group": "Reliance",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "deleveraging",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 728
+          },
+          "latency_ms": 8708
+        }
+      },
+      {
+        "group": "Tata",
+        "no_material_movement": true,
+        "moves": [],
+        "parse_error": true,
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 2283
+          },
+          "latency_ms": 22654
+        }
+      },
+      {
+        "group": "Adani",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-24",
+            "category": "capex",
+            "headline": "Adani Group announces $120 billion capex plan over 5-6 years",
+            "value_inr_cr": 1000000,
+            "value_usd_mn": 120000,
+            "value_status": "confirmed",
+            "source": "Jefferies research note via Hindu BusinessLine, PSU Watch",
+            "raw_evidence": "<cite index=\"3-1\">Adani Group plans to invest more than USD 120 billion over the next five to six years across infrastructure, energy and data centres while seeking to keep net debt below 3.5 times earnings (EBITDA)</cite>. The group's listed companies plan annual capex of Rs 2 lakh crore to Rs 2.2 lakh crore from FY27 to FY31, up from Rs 1.53 lakh crore in FY26, a rise of roughly 30 percent to 44 percent."
+          },
+          {
+            "date": "2026-11-27",
+            "category": "capex",
+            "headline": "Adani Group targets $23.72 billion capex for FY27",
+            "value_inr_cr": 198000,
+            "value_usd_mn": 23720,
+            "value_status": "confirmed",
+            "source": "SquawkNews, IUX24",
+            "raw_evidence": "Adani Group plans to invest approximately $23.72 billion in capital expenditure during fiscal 2027, with CFO Jugeshinder Singh announcing the target of 2.2 trillion rupees ($23.72B) for fiscal 2027."
+          },
+          {
+            "date": "2026-11-17",
+            "category": "rating",
+            "headline": "ICRA upgrades Adani Enterprises to AA with stable outlook",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "AD HOC NEWS",
+            "raw_evidence": "ICRA upgraded Adani Enterprises' long-term credit rating to [ICRA]AA with a stable outlook on November 17, 2026. This is a one-notch upgrade on long-term bank facilities and non-convertible debentures."
+          },
+          {
+            "date": "2026-11-01",
+            "category": "leadership",
+            "headline": "Adani Total Gas appoints Sanjay Pandita as Executive Director",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Adani Total Gas board filing",
+            "raw_evidence": "Sanjay Pandita was appointed as an Additional and Whole-time Director, designated as Executive Director, effective November 1, 2026. Manglani's resignation as Executive Director due to superannuation, effective October 31, 2026."
+          },
+          {
+            "date": "2026-12-01",
+            "category": "leadership",
+            "headline": "Adani Ports appoints Shahzad Athar as CEO-International Ports",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Adani Ports filing, PSU Connect",
+            "raw_evidence": "Adani Ports appointed Shahzad Athar as CEO-International Ports effective December 1, 2026, and designated him as senior management personnel, with Athar set to report to Chief Executive Officer and Whole Time Director Ashwani Gupta."
+          },
+          {
+            "date": "2026-11-30",
+            "category": "leadership",
+            "headline": "Adani Enterprises appoints Sandeep Singhi as independent director",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Perivis blog",
+            "raw_evidence": "Adani Enterprises Ltd appoints Sandeep Singhi as independent director for a three-year term, with appointment as Additional Director (Non-Executive, Independent) effective November 30, 2026."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "deleveraging",
+          "succession_color": "active",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 1958
+          },
+          "latency_ms": 19542
+        }
+      },
+      {
+        "group": "Aditya Birla",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-30",
+            "category": "financing",
+            "headline": "Grasim acquires 1.94 crore Aditya Birla Capital shares for ₹799 crore",
+            "value_inr_cr": 799.07,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Equitypandit, Upstox",
+            "raw_evidence": "<cite index=\"4-1\">Grasim Industries bought another 0.71% of Aditya Birla Capital for Rs 799.07 Cr on 30 November 2026 as a block deal on the stock exchange</cite>, increasing stake to 53.67%."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "stable",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3198,
+            "output": 772
+          },
+          "latency_ms": 10198
+        }
+      },
+      {
+        "group": "Mahindra",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "stable",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3192,
+            "output": 621
+          },
+          "latency_ms": 7757
+        }
+      },
+      {
+        "group": "L&T",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-09",
+            "category": "M&A",
+            "headline": "L&T Heavy Civil secures Rs 2,500 crore Noida Metro Aqua Line extension order",
+            "value_inr_cr": 2500,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Social News XYZ / BSE Filing",
+            "raw_evidence": "L&T's Heavy Civil Infrastructure business secured a significant order worth up to Rs 2,500 crore from Noida Metro Rail Corporation Limited for the Noida Metro Aqua Line extension project. The scope includes partial design and construction of 15.1-km elevated viaduct and 10 elevated metro stations."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "stable",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 774
+          },
+          "latency_ms": 9465
+        }
+      },
+      {
+        "group": "Bharti",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "deleveraging",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 525
+          },
+          "latency_ms": 6840
+        }
+      },
+      {
+        "group": "JSW",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-28",
+            "category": "M&A",
+            "headline": "JSW Energy acquires Sapana Sakar Buildcon for 100 MW renewable site",
+            "value_inr_cr": 22,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "AlCircle",
+            "raw_evidence": "<cite index=\"30-1,30-4\">JSW Energy agreed to acquire Sapana Sakar Buildcon for INR 22 crore, gaining access to infrastructure for a 100 MW renewable energy project, disclosed in a stock exchange filing on November 28.</cite>"
+          },
+          {
+            "date": "2026-11-06",
+            "category": "M&A",
+            "headline": "JSW Steel incorporates step-down subsidiary for industrial infrastructure",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Kalkine / ScanX",
+            "raw_evidence": "JSW Steel's board approved incorporation of a new step-down wholly-owned subsidiary in India focused on industrial infrastructure development to facilitate strategic land acquisition and development activities."
+          },
+          {
+            "date": "2026-10-28",
+            "category": "leadership",
+            "headline": "JSW Energy appoints Chandrasekaran as Whole-time Director (Finance)",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "ScanX / Multibagg",
+            "raw_evidence": "JSW Energy's board appointed Chandrasekaran Prabhakaran as an Additional Director and Whole-time Director designated as Director (Finance), effective October 28, 2026. Mr. Prabhakaran, aged 51, has been serving as the Chief Financial Officer since January 2026."
+          },
+          {
+            "date": "2026-11-01",
+            "category": "M&A",
+            "headline": "JSW Steel Piombino Steel amalgamation effective; NCLT order filed",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Kalkine",
+            "raw_evidence": "JSW Steel disclosed on 1 November 2026 that the Scheme of Amalgamation of a transferor steel company with JSW Steel has become effective from 31 October 2026 following NCLT sanction and filing with the Registrar of Companies."
+          },
+          {
+            "date": "2026-11-23",
+            "category": "M&A",
+            "headline": "JSW Energy to acquire renewable energy developer; 100 MW capacity",
+            "value_inr_cr": 220,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Mercom India",
+            "raw_evidence": "JSW Energy expects to complete the acquisition by December 26, 2026. The acquisition will facilitate the development of approximately 100 MW of renewable energy capacity."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "deleveraging",
+          "succession_color": "active",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3188,
+            "output": 1662
+          },
+          "latency_ms": 16106
+        }
+      },
+      {
+        "group": "Bajaj",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-10",
+            "category": "financing",
+            "headline": "Bajaj Finance QIP allotment ₹11,700 crore at ₹1,025 per share",
+            "value_inr_cr": 11700,
+            "value_usd_mn": 1404,
+            "value_status": "confirmed",
+            "source": "Bloomberg / Hedgeweek",
+            "raw_evidence": "<cite index=\"1-2,1-4\">Bajaj Finance approved allotment of approximately 114 million shares to qualified institutional investors at 1,025 rupees per share in a ₹11,700 crore qualified institutional placement</cite>"
+          },
+          {
+            "date": "2026-11-10",
+            "category": "financing",
+            "headline": "Bajaj Finserv warrant allotment ₹5,800 crore at ₹1,010 per warrant",
+            "value_inr_cr": 5800,
+            "value_usd_mn": 696,
+            "value_status": "confirmed",
+            "source": "Multibagg / Hedgeweek",
+            "raw_evidence": "Bajaj Finance allotted 57.43 million warrants to promoter Bajaj Finserv at 1,010 rupees each, raising approximately 58 billion rupees"
+          },
+          {
+            "date": "2026-11-28",
+            "category": "financing",
+            "headline": "Bajaj Finance approves USD 5 billion Euro Medium Term Note programme",
+            "value_inr_cr": null,
+            "value_usd_mn": 5000,
+            "value_status": "confirmed",
+            "source": "AD HOC NEWS / BSE Filing",
+            "raw_evidence": "Bajaj Finance approved a USD 5,000,000,000 Euro Medium Term Note programme on November 28, 2026"
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "levering",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 1229
+          },
+          "latency_ms": 12880
+        }
+      },
+      {
+        "group": "Vedanta",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "deleveraging",
+          "succession_color": "settled",
+          "regulatory_color": "under-watch"
+        },
+        "notes": "Search results do not contain material developments (capex >₹5,000 cr, M&A >$200M, financing >₹2,000 cr, top-three executive change, regulatory enforcement, one-notch+ rating action, NCLT/court order with strategic bearing) specifically dated in the November 1 – December 1, 2026 window. Most recent confirmed material event: October 1, 2026 shareholder approval of CEO Arun Misra re-appointment (postal ballot), which is outside the window. Demerger completion occurred June 2026. Leverage improved to 0.95x as of FY26-end (March 2026). Succession settled with Arun Misra confirmed as Group CEO through July 2027. Regulatory environment: ICRA ratings reaffirmed September 2026 (AA+/Stable); no enforcement actions noted in window.",
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 669
+          },
+          "latency_ms": 9561
+        }
+      },
+      {
+        "group": "Murugappa",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "unknown",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3192,
+            "output": 748
+          },
+          "latency_ms": 9596
+        }
+      },
+      {
+        "group": "TVS",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-13",
+            "category": "leadership",
+            "headline": "TVS Motor President India 2W Business Gaurav Gupta resigns effective December 24",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Business Upturn / InvestYwise",
+            "raw_evidence": "<cite index=\"13-2,13-4\">Gaurav Gupta, President – India 2W Business, resigned effective December 24, 2026</cite>. Organizational realignments and leadership role expansions were effective November 20, 2026."
+          },
+          {
+            "date": "2026-10-28",
+            "category": "M&A",
+            "headline": "TVS Motor acquires 100% stake in STPL Trading for ₹530 crore",
+            "value_inr_cr": 530,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "CNBC-TV18",
+            "raw_evidence": "TVS Motor's board approved the acquisition of a 100% stake in STPL Trading and Services Private Limited for ₹530.08 crore. The acquisition was completed on October 28, 2026."
+          },
+          {
+            "date": "2026-10-28",
+            "category": "M&A",
+            "headline": "TVS Motor acquires entire stake in Harita ARC for ₹25,000 crore",
+            "value_inr_cr": 25000,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Business Upturn",
+            "raw_evidence": "TVS Motor Company Limited approved the acquisition of the entire stake in Harita ARC Limited for a cash consideration of Rs. 25,000. This strategic acquisition positions TVS Motor Company Limited to effectively manage consumer finance and related business operations post-demerger."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "levering",
+          "succession_color": "active",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3188,
+            "output": 1145
+          },
+          "latency_ms": 11057
+        }
+      },
+      {
+        "group": "Sundaram",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-05",
+            "category": "M&A",
+            "headline": "Sundaram Finance acquires 100% stake in Sundaram Alternate Assets Limited",
+            "value_inr_cr": 75,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "InvestYwise / WhalesBook",
+            "raw_evidence": "<cite index=\"6-6,7-3\">Sundaram Finance Board approved acquisition of 100% stake in Sundaram Alternate Assets Limited (SAAL) for up to Rs 75 crore on November 5, 2026</cite>. The strategic move aims to simplify the group's shareholding structure and make SAAL a direct subsidiary of Sundaram Finance."
+          },
+          {
+            "date": "2026-11-04",
+            "category": "leadership",
+            "headline": "Sundaram Finance Chairman S. Viji resigns after 40 years; R. Venkatraman appointed",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "WhalesBook",
+            "raw_evidence": "S. Viji resigned as Chairman and Non-Executive Director effective November 4, 2026, and Independent Director R. Venkatraman was elected as the new Chairman of the Board."
+          },
+          {
+            "date": "2026-11-04",
+            "category": "financing",
+            "headline": "Sundaram Clayton board approves up to ₹700 crore NCD/borrowing authority",
+            "value_inr_cr": 700,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Groww / MultiBAGG",
+            "raw_evidence": "Sundaram Clayton's board approved on November 4, 2026 a plan to raise funds through non-convertible debentures, or NCDs, and/or other permissible borrowings of up to Rs 700 crore outstanding at any point in time."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "levering",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 970
+          },
+          "latency_ms": 10561
+        }
+      },
+      {
+        "group": "Godrej",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-12",
+            "category": "financing",
+            "headline": "Temasek invests ₹2,500 crore in Godrej Capital at ₹28,000 crore valuation",
+            "value_inr_cr": 2500,
+            "value_usd_mn": 267,
+            "value_status": "confirmed",
+            "source": "Business Standard, Reuters",
+            "raw_evidence": "Godrej Capital Limited received ₹2,500 crore equity investment from Temasek Holdings via affiliate Jongsong Investments Pte Ltd, valuing Godrej Capital at up to ₹28,000 crore. Godrej Industries Group retains approximately 80% ownership post-transaction. Investment requires regulatory approvals."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "stable",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 848
+          },
+          "latency_ms": 10249
+        }
+      },
+      {
+        "group": "Hero",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "deleveraging",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3186,
+            "output": 767
+          },
+          "latency_ms": 9095
+        }
+      },
+      {
+        "group": "Hinduja",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-10-30",
+            "category": "leadership",
+            "headline": "Hinduja Housing Finance appoints Vivek Kannan as CEO",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "SMEStreet, BW People",
+            "raw_evidence": "<cite index=\"10-1,10-2\">Hinduja Housing Finance Limited appointed Vivek Kannan as Chief Executive Officer, effective October 30, 2026, succeeding Sachin Pillai, who continues as a Non-Executive Director.</cite>"
+          },
+          {
+            "date": "2026-11-01",
+            "category": "leadership",
+            "headline": "Hinduja Tech appoints Faiz Ahmad as Chief Executive Officer",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Manufacturing Today India, MENAFN",
+            "raw_evidence": "Hinduja Tech announced the appointment of Faiz Ahmad as Chief Executive Officer, effective November 1, 2026, following the retirement of current CEO Kumar Prabhas from his role as Chief Executive Officer, effective October 31, 2026, concluding nine years of distinguished leadership."
+          },
+          {
+            "date": "2026-11-24",
+            "category": "rating",
+            "headline": "Hinduja Global Solutions downgraded to Strong Sell by MarketsMojo",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "MarketsMojo",
+            "raw_evidence": "MarketsMojo downgraded Hinduja Global Solutions Ltd from a 'Sell' to a 'Strong Sell' rating, citing worsening financials and increasingly negative technical indicators."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "unknown",
+          "succession_color": "active",
+          "regulatory_color": "unknown"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 1186
+          },
+          "latency_ms": 13247
+        }
+      },
+      {
+        "group": "RPG",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "stable",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3188,
+            "output": 768
+          },
+          "latency_ms": 9709
+        }
+      },
+      {
+        "group": "Shapoorji Pallonji",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-23",
+            "category": "M&A",
+            "headline": "SP Group seeks Rs 25,000 cr Tata Sons stake buyback from holding company",
+            "value_inr_cr": 25000,
+            "value_usd_mn": 2800,
+            "value_status": "confirmed",
+            "source": "BigGo Finance / Bloomberg",
+            "raw_evidence": "SP Group chairman Shapoor Mistry wrote to Tata Sons chairman N Chandrasekaran on November 23 requesting formal tabling of a proposal for Tata Sons to repurchase part of SP Group's 18% stake for approximately Rs 25,000 crore ($2.8 billion) at the November 30 board meeting."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "stressed",
+          "succession_color": "unknown",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3200,
+            "output": 797
+          },
+          "latency_ms": 9206
+        }
+      },
+      {
+        "group": "Essar",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-04",
+            "category": "capex",
+            "headline": "Essar signs 300 MW renewable energy PPA with NHPC",
+            "value_inr_cr": 4500,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Essar official website",
+            "raw_evidence": "Essar signs PPA with NHPC for 300 MW renewable energy project, to invest ₹4,500 crore"
+          },
+          {
+            "date": "2026-11-19",
+            "category": "regulatory",
+            "headline": "NCLT dismisses Essar Shipping bid to revive OGD Services",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "Bar and Bench",
+            "raw_evidence": "NCLT at Mumbai dismissed Essar Shipping's application to revive OGD Services Limited despite settlement of financial debts with PNB and UBI"
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "stressed",
+          "succession_color": "unknown",
+          "regulatory_color": "under-action"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3190,
+            "output": 876
+          },
+          "latency_ms": 9785
+        }
+      },
+      {
+        "group": "Welspun",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": false,
+        "moves": [
+          {
+            "date": "2026-11-21",
+            "category": "capex",
+            "headline": "Welspun Living approves ₹3,200 cr capex in WHSL for terry towel capacity expansion",
+            "value_inr_cr": 3200,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "BSE/NSE filing, Screener.in",
+            "raw_evidence": "<cite index=\"2-1\">Welspun Living approved a capital expenditure of up to ₹3,200 crore in subsidiary Welspun Home Solutions Limited on November 21, 2026, to expand terry towel manufacturing by 29,000 MT and establish backward integration in spinning and weaving.</cite> Funded via ₹800 crore internal equity/convertible instruments and ₹2,400 crore bank debt."
+          },
+          {
+            "date": "2026-11-02",
+            "category": "leadership",
+            "headline": "Welspun Corp CHRO Rakesh Mehta resigns effective November 2, 2026",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "BSE/NSE filing, PeopleMatters",
+            "raw_evidence": "Welspun Corp Limited announced the resignation of Rakesh Mehta, its President and Chief Human Resource Officer (CHRO), effective from the close of business hours on November 2, 2026. Mehta was appointed as CHRO in October 2025 with more than three decades of HR leadership experience at Uno Minda, JSW Energy, Reliance Industries and General Motors."
+          },
+          {
+            "date": "2026-11-05",
+            "category": "leadership",
+            "headline": "Welspun Enterprises appoints Priya Pakhare as Company Secretary; HR/Compliance exits",
+            "value_inr_cr": null,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "BSE/NSE filing, ScanX",
+            "raw_evidence": "Welspun Enterprises appointed Priya Pakhare as Company Secretary effective December 12, 2026, following the resignation of Nidhi Tanna. The Board decision was made during a meeting held on November 5, 2026."
+          },
+          {
+            "date": "2026-11-30",
+            "category": "rating",
+            "headline": "Welspun Corp CRISIL AA+/Stable rating reaffirmed; no notch change",
+            "value_inr_cr": 6829,
+            "value_usd_mn": null,
+            "value_status": "confirmed",
+            "source": "CRISIL, BSE filing",
+            "raw_evidence": "Crisil Ratings reaffirmed its 'Crisil AA+/Stable/Crisil A1+' ratings on the bank facilities and debt instruments of Welspun Corp Limited. Ratings cover ₹6,229 crore of bank facilities, ₹600 crore of commercial paper and ₹100 crore of NCDs."
+          }
+        ],
+        "context_signals": {
+          "leverage_color": "stable",
+          "succession_color": "active",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3192,
+            "output": 1545
+          },
+          "latency_ms": 16053
+        }
+      },
+      {
+        "group": "Piramal",
+        "window_start": "2026-11-01",
+        "window_end": "2026-12-01",
+        "no_material_movement": true,
+        "moves": [],
+        "context_signals": {
+          "leverage_color": "stable",
+          "succession_color": "settled",
+          "regulatory_color": "clean"
+        },
+        "_meta": {
+          "tokens": {
+            "input": 3192,
+            "output": 744
+          },
+          "latency_ms": 9548
+        }
+      }
+    ]
+  },
+  "meta": {
+    "agent": "ResearchAnalyst",
+    "model": "claude-haiku-4-5-20251001",
+    "latency_ms": 241820,
+    "tokens": {
+      "input": 67006,
+      "output": 21615
+    },
+    "groups_with_moves": 12
+  }
+}

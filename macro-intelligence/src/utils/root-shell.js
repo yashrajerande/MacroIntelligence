@@ -23,6 +23,8 @@
 export const ROOT_TABS = [
   { id: 'tab-macro', label: 'Daily Macro', src: 'macro-intelligence/output/index.html', query: 'macro' },
   { id: 'tab-cong', label: 'Conglomerates', src: 'macro-intelligence/output/conglomerates/index.html', query: 'conglomerates' },
+  { id: 'tab-megatrends', label: 'Mega Trends', src: 'macro-intelligence/output/megatrends/index.html', query: 'megatrends' },
+  { id: 'tab-scenarios', label: 'Scenarios', src: 'macro-intelligence/output/scenarios/index.html', query: 'scenarios' },
 ];
 
 /**

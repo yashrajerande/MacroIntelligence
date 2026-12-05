@@ -10,6 +10,8 @@
  *   5. Infrastructure: SupabaseWriter → GitPublisher
  */
 
+import { writeFileSync } from 'fs';
+import { join, dirname } from 'path';
 import { getISTDate } from '../../src/utils/ist-date.js';
 import { RunLogger } from './run-log.js';
 import { checkBudget, recordRunCost, getCostSummary } from '../../src/utils/cost-ledger.js';
@@ -48,6 +50,12 @@ import { SupabaseWriter }         from '../Infrastructure/SupabaseWriter/sync.js
 import { GitPublisher }           from '../Infrastructure/GitPublisher/publish.js';
 import { TelegramPublisher }      from '../Infrastructure/TelegramPublisher/publish.js';
 import { OpsManager }             from '../Infrastructure/OpsManager/report.js';
+import { MegaTrendCurator }       from '../MegaTrends/curate.js';
+import { writeMegaTrendsPage }   from '../MegaTrends/render.js';
+import { loadMegaTrends }        from '../../src/utils/megatrend-selector.js';
+import { ScenarioArchitect }      from '../ScenariosStressTesting/architect.js';
+import { writeScenariosPage }   from '../ScenariosStressTesting/render.js';
+import { buildRootIndex, ROOT_TABS } from '../../src/utils/root-shell.js';
 
 // Retry with a schedule chosen by WHY it failed: rate limits and
 // overloads get three spaced attempts, a genuine bug still gets the
@@ -464,6 +472,42 @@ async function run() {
       logger.warn('VoiceBroadcaster failed', err.message);
     }
 
+    // Mega Trends (non-blocking — a bonus department, never a pipeline
+    // blocker). One cheap Haiku call/day on the existing ANTHROPIC_API_KEY,
+    // no new secret, no new budget line.
+    let megaTrendResult = null;
+    try {
+      megaTrendResult = await new MegaTrendCurator().curate({
+        verdictLine: execSummary.verdict_line || macroDataObj.run.snap_verdict,
+        macroDataObj,
+        isoDate,
+      });
+      logger.agent('MegaTrendCurator', megaTrendResult.meta);
+      writeMegaTrendsPage({ allTrends: loadMegaTrends(), todaysPick: megaTrendResult, dateStr });
+    } catch (err) {
+      console.warn(`  ⚠ MegaTrendCurator failed (non-fatal): ${err.message}`);
+      logger.warn('MegaTrendCurator failed', err.message);
+    }
+
+    // Scenarios & Stress Testing (non-blocking, weekly — only produces
+    // and spends on Mondays; every other day this is a cheap no-op and
+    // the previously-committed matrix page is left untouched).
+    let scenarioResult = null;
+    try {
+      scenarioResult = await new ScenarioArchitect().architect({
+        verdictLine: execSummary.verdict_line || macroDataObj.run.snap_verdict,
+        macroDataObj,
+        isoDate,
+      });
+      logger.agent('ScenarioArchitect', scenarioResult.meta);
+      if (!scenarioResult.skipped) {
+        writeScenariosPage({ variableA: scenarioResult.variableA, variableB: scenarioResult.variableB, matrix: scenarioResult.matrix, dateStr });
+      }
+    } catch (err) {
+      console.warn(`  ⚠ ScenarioArchitect failed (non-fatal): ${err.message}`);
+      logger.warn('ScenarioArchitect failed', err.message);
+    }
+
     const validation = await new Validator().validate(html, macroDataObj, isoDate, dynamicRanges);
     logger.validation(validation);
     logger.agent('Validator', {
@@ -535,6 +579,19 @@ async function run() {
     const finalCost = logger.estimateCost();
     recordRunCost(isoDate, finalCost, logger.log.run_id, undefined, logger.costDetails('success'));
 
+    // Keep the repo-root tab shell current — this daily run is now a
+    // second writer alongside ConglomeratesTracker's monthly one, both
+    // calling the SAME shared util so neither can commit a divergent
+    // copy (see src/utils/root-shell.js). Non-blocking: a failure here
+    // must never stop today's dashboard from publishing.
+    try {
+      const rootIndexPath = join(dirname(outputPath), '..', 'index.html');
+      writeFileSync(rootIndexPath, buildRootIndex({ tabs: ROOT_TABS }));
+    } catch (err) {
+      console.warn(`  ⚠ Root tab shell update failed (non-fatal): ${err.message}`);
+      logger.warn('Root tab shell update failed', err.message);
+    }
+
     // GitPublisher pushes every run — the most transient-failure-prone step.
     await withRetry(
       () => new GitPublisher().publish(outputPath, dateStr, indexPath),
@@ -551,6 +608,8 @@ async function run() {
         isoDate,
         dashboardUrl: 'https://yashrajerande.github.io/MacroIntelligence/',
         audioPath: voiceResult.audioPath || voiceResult.latestAudioPath,
+        megaTrendPick: megaTrendResult,
+        scenarioPick: scenarioResult,
       });
       logger.agent('TelegramPublisher', telegramResult.meta);
     } catch (err) {

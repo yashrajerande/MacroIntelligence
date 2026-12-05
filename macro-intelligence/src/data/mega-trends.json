@@ -1,0 +1,462 @@
+[
+  {
+    "slug": "unbalanced_multipolarity",
+    "name": "Unbalanced Multipolarity",
+    "category": "policy",
+    "description": "Global power is fragmenting from a few dominant centers into many unevenly matched nations, with a more transactional US foreign policy, a recalibrating China, and rising Global South and European blocs. BCG groups this as the lead force in its 2025 framework on global business disruption.",
+    "why_it_matters_now": "Tariff escalation, export controls and shifting alliances are forcing 2026 corporate planning to assume multiple, competing rulebooks instead of one global order.",
+    "source": "BCG, 'Ten Forces Reshaping Global Business' (2025), bcg.com/publications/2025/ten-forces-reshaping-global-business",
+    "india_relevance": "India is positioning itself as a swing power and alternative manufacturing hub amid this reordering.",
+    "active": true
+  },
+  {
+    "slug": "china_s_economic_pivot",
+    "name": "China's Economic Pivot",
+    "category": "policy",
+    "description": "China is managing weak consumer spending, a prolonged property downturn, rising public debt and demographic decline as it moves away from its investment- and export-led growth model. BCG names this one of ten structural forces reshaping global business.",
+    "why_it_matters_now": "How Beijing manages this transition through 2026 shapes global commodity demand, trade flows and manufacturers' competitive positioning worldwide.",
+    "source": "BCG, 'Ten Forces Reshaping Global Business' (2025)",
+    "india_relevance": "A slower, more domestically focused China widens India's opening to capture manufacturing investment and export share.",
+    "active": true
+  },
+  {
+    "slug": "rise_of_the_global_south",
+    "name": "Rise of the Global South",
+    "category": "policy",
+    "description": "More than 130 nations (roughly 62% of world population) are trading more with each other, not just with advanced economies; BCG projects Global South trade approaching $14 trillion annually by 2033, and the bloc overtook advanced economies as an FDI destination in 2023 ($525bn vs $464bn).",
+    "why_it_matters_now": "Tariff wars are pushing companies to diversify beyond the US and China in 2026, accelerating new South-South trade corridors right now.",
+    "source": "BCG, 'In a Multipolar World, the Global South Finds Its Moment' (2025), on.bcg.com/42UhQLn",
+    "india_relevance": "India is both a leading member and a prime beneficiary of Global South-to-Global South trade and investment reallocation.",
+    "active": true
+  },
+  {
+    "slug": "reshoring_and_supply_chain_diversification",
+    "name": "Reshoring & Supply Chain Diversification",
+    "category": "policy",
+    "description": "Companies are restructuring where they manufacture and source, moving from single-country dependence (especially China) toward friendshoring and regional networks; BCG found over 90% of North American manufacturers had already relocated some production or sourcing and planned further moves.",
+    "why_it_matters_now": "New 2025–2026 tariff regimes and export-control rules are pushing firms to finalize multi-year sourcing overhauls now rather than defer them.",
+    "source": "BCG, 'Acting Decisively as Global Sourcing Shifts' (2025) / 'Harnessing the Tectonic Shifts in Global Manufacturing'",
+    "india_relevance": "India is a top beneficiary of 'China+1' diversification across electronics, textiles and pharma manufacturing.",
+    "active": true
+  },
+  {
+    "slug": "semiconductor_sovereignty_race",
+    "name": "Semiconductor Sovereignty Race",
+    "category": "technology",
+    "description": "Nations and chipmakers are racing to geographically diversify fabrication capacity as a geopolitical hedge; BCG estimates $2.3 trillion in new wafer-fab investment 2024–2032 (vs $720bn in the prior decade), with the US capex share rising to roughly 28% on subsidy programs like the CHIPS Act.",
+    "why_it_matters_now": "AI chip demand and export-control regimes are making fab capacity a national-security matter in 2026, not just a cost decision.",
+    "source": "BCG, 'Emerging Resilience in the Semiconductor Supply Chain' (2024)",
+    "india_relevance": "India is building its own semiconductor fabrication ambitions (Gujarat, Assam) to capture this reshoring wave.",
+    "active": true
+  },
+  {
+    "slug": "global_public_debt_surge",
+    "name": "Global Public Debt Surge",
+    "category": "policy",
+    "description": "The IMF's Fiscal Monitor shows global gross government debt reached roughly 94% of GDP in 2025, projected to hit 100% by 2029 on current trends, with a tail-risk 'debt-at-risk' measure near 117% of GDP three years out.",
+    "why_it_matters_now": "Elevated debt is colliding with higher-for-longer rates and new fiscal demands (AI infrastructure, defense, aging costs), constraining government room to maneuver through 2029.",
+    "source": "IMF, Fiscal Monitor, April 2026, 'Fiscal Policy under Pressure: High Debt, Rising Risks'",
+    "india_relevance": "India's debt dynamics are comparatively contained, but global debt stress affects FII flows and the rupee.",
+    "active": true
+  },
+  {
+    "slug": "geoeconomic_confrontation",
+    "name": "Geoeconomic Confrontation",
+    "category": "policy",
+    "description": "WEF's Global Risks Report 2026 ranks geoeconomic confrontation — weaponized tariffs, export controls, sanctions and strategic competition — as the top global risk for 2026, up sharply year-on-year, alongside interstate conflict.",
+    "why_it_matters_now": "Major economies are explicitly using trade and investment policy as geopolitical leverage in 2026, raising costs and planning uncertainty for every multinational.",
+    "source": "World Economic Forum, Global Risks Report 2026 (January 2026)",
+    "india_relevance": "India must balance ties with the US, China, Russia and the Gulf while this confrontation intensifies around it.",
+    "active": true
+  },
+  {
+    "slug": "societal_polarization_and_erosion_of_trust",
+    "name": "Societal Polarization & Erosion of Trust",
+    "category": "other",
+    "description": "WEF's Global Risks Report 2026 places societal polarization and misinformation/disinformation among the top five short-term global risks, reflecting fraying social cohesion and AI-amplified information ecosystems.",
+    "why_it_matters_now": "Elections and AI-generated content are compounding polarization risk into 2026–2028, making it an explicit board-level risk category now.",
+    "source": "World Economic Forum, Global Risks Report 2026",
+    "india_relevance": "General/global — though India's scale makes platform governance and election-related misinformation a closely watched case.",
+    "active": true
+  },
+  {
+    "slug": "extreme_weather_as_the_dominant_long_term_risk",
+    "name": "Extreme Weather as the Dominant Long-Term Risk",
+    "category": "climate",
+    "description": "WEF's 10-year risk horizon puts extreme weather events at #1, with five of the top ten long-term risks being environmental (biodiversity loss, critical earth-system change, resource shortages, pollution).",
+    "why_it_matters_now": "2025–2026 heat, flood and storm losses are already compounding; insurers and governments are now treating this as structural rather than cyclical.",
+    "source": "World Economic Forum, Global Risks Report 2026",
+    "india_relevance": "India faces acute exposure to heatwaves, erratic monsoons and flooding that strain agriculture, power demand and cities.",
+    "active": true
+  },
+  {
+    "slug": "widening_climate_protection_gap",
+    "name": "Widening Climate Protection Gap",
+    "category": "climate",
+    "description": "Swiss Re Institute's 2025 sigma research puts the global natural-catastrophe 'protection gap' (insured vs total economic losses) at roughly $424 billion, up from $395 billion a year earlier, with insured share stuck near 27%; in emerging economies the gap often exceeds 90%.",
+    "why_it_matters_now": "Swiss Re attributes most of the widening to rising exposure, not just worse weather — meaning the gap keeps growing through 2026 unless insurance penetration and resilience spending both scale.",
+    "source": "Swiss Re Institute, 'Natural catastrophes in 2025' / natural catastrophe protection-gap research",
+    "india_relevance": "India's catastrophe-insurance penetration is among the lowest of major economies, leaving flood and cyclone losses largely uninsured.",
+    "active": true
+  },
+  {
+    "slug": "water_stress_as_a_business_risk_multiplier",
+    "name": "Water Stress as a Business Risk Multiplier",
+    "category": "climate",
+    "description": "BCG and WWF's Water Risk Filter analysis finds roughly 30% of global GDP and 34% of world population already sit in high water-risk locations, projected to rise to 43% of GDP and 51% of population by 2050 under business-as-usual.",
+    "why_it_matters_now": "Water scarcity is already disrupting manufacturing, agriculture and chip-fab/data-center siting decisions in 2026, not a distant 2050 problem.",
+    "source": "BCG & WWF, 'Navigating the Waters: Strategic Solutions for Water Resilience' (2023)",
+    "india_relevance": "India faces acute groundwater depletion and monsoon-dependent water stress across its most industrialized and agricultural states.",
+    "active": true
+  },
+  {
+    "slug": "grid_bottleneck_in_the_energy_transition",
+    "name": "Grid Bottleneck in the Energy Transition",
+    "category": "climate",
+    "description": "McKinsey projects global transmission-and-distribution investment more than doubling from about $443 billion in 2025 to $970 billion annually by 2050, calling the grid 'the energy transition's ultimate speed limit' as expansion trails generation buildout by 3–5 years in most major markets.",
+    "why_it_matters_now": "AI data centers, EV charging and electrification are straining grids right now in 2026, making permitting and transmission capacity the binding constraint on new power projects.",
+    "source": "McKinsey, grid investment / 'Staying connected: The investment challenge for electric grids' research (2026)",
+    "india_relevance": "India's grid and transmission capacity must scale fast to support its renewable targets and rising demand from manufacturing and data centers.",
+    "active": true
+  },
+  {
+    "slug": "record_renewable_capacity_buildout",
+    "name": "Record Renewable Capacity Buildout",
+    "category": "climate",
+    "description": "The world added roughly 800 GW of renewable capacity in 2025 (IEA) — the 23rd consecutive record year — with China contributing nearly 500 GW (over 60% of global growth); solar PV additions alone reached 510–605 GW depending on methodology (IEA/IRENA).",
+    "why_it_matters_now": "Renewables are now the cheapest new power source in most markets; 2025's record sets the baseline 2026 additions must beat to keep pace with AI-driven electricity demand.",
+    "source": "IEA, Global Energy Review 2026; IRENA renewable capacity statistics 2026",
+    "india_relevance": "India has committed to 500 GW of non-fossil capacity by 2030 and is one of the largest annual contributors to global solar additions.",
+    "active": true
+  },
+  {
+    "slug": "ai_driven_power_demand_surge",
+    "name": "AI-Driven Power Demand Surge",
+    "category": "technology",
+    "description": "Goldman Sachs Asset Management's 2026 Investment Outlook names energy and power demand — specifically fueled by energy-intensive AI data centers — as a top megatrend alongside economic security and sustainable investing.",
+    "why_it_matters_now": "Hyperscaler AI data-center capex is colliding with constrained grid capacity in 2026, making power procurement, not chips, the new scaling bottleneck.",
+    "source": "Goldman Sachs Asset Management, 'Evolving Thematic Landscapes and Megatrends in 2026' (November 2025)",
+    "india_relevance": "India's data-center buildout (Mumbai, Chennai, Hyderabad corridors) is hitting the same power and land constraints as global hyperscalers expand locally.",
+    "active": true
+  },
+  {
+    "slug": "generative_ai_productivity_wave",
+    "name": "Generative AI Productivity Wave",
+    "category": "technology",
+    "description": "McKinsey Global Institute estimates generative AI could add $2.6–4.4 trillion annually across 63 analyzed use cases, concentrated in customer operations, marketing/sales, software engineering and R&D, potentially lifting labor productivity growth through 2040.",
+    "why_it_matters_now": "Enterprises are moving from pilots to production deployment of generative/agentic AI in 2026, making realized (not projected) productivity gains the live test of this thesis.",
+    "source": "McKinsey Global Institute, 'The economic potential of generative AI: The next productivity frontier' (2023)",
+    "india_relevance": "India's large IT-services and GCC workforce is both a major adopter and the sector most exposed to AI-driven productivity disruption.",
+    "active": true
+  },
+  {
+    "slug": "agentic_ai_and_the_automation_of_work",
+    "name": "Agentic AI & the Automation of Work",
+    "category": "technology",
+    "description": "McKinsey Global Institute's November 2025 report finds current technology could technically automate activities covering about 57% of US work hours; a related 2026 report estimates automation could eventually reduce US labor demand by 21% of work hours (~36 million jobs).",
+    "why_it_matters_now": "2026 is the year enterprises shift from AI 'assistants' to autonomous agents handling multi-step workflows, forcing active workforce-transition management rather than hypothetical planning.",
+    "source": "McKinsey Global Institute, 'Agents, robots, and us: Skill partnerships in the age of AI' (Nov 2025); 'Workforce in motion' (2026)",
+    "india_relevance": "India's outsourcing- and GCC-heavy employment base is especially sensitive to task-level automation of IT-services and back-office work.",
+    "active": true
+  },
+  {
+    "slug": "thirteen_frontier_technology_trends",
+    "name": "Thirteen Frontier Technology Trends",
+    "category": "technology",
+    "description": "McKinsey's Technology Trends Outlook 2025 tracks 13 'frontier' technology clusters — including application-specific semiconductors, advanced connectivity, cloud/edge computing, immersive reality, quantum, and future-of-space/future-of-energy technologies — with AI as a cross-cutting amplifier.",
+    "why_it_matters_now": "These technologies are moving into commercial deployment simultaneously in 2026, compounding each other's cost curves and capabilities.",
+    "source": "McKinsey, 'The Top Trends in Tech' / Technology Trends Outlook 2025",
+    "india_relevance": "India is building domestic capacity across several of these areas (semiconductors, quantum mission, space launch) as part of its tech self-reliance push.",
+    "active": true
+  },
+  {
+    "slug": "space_economy_commercialization",
+    "name": "Space Economy Commercialization",
+    "category": "technology",
+    "description": "McKinsey and the World Economic Forum project the global space economy roughly tripling from about $630 billion (2023) to $1.8 trillion by 2035, driven mainly by terrestrial-adjacent sectors — supply chain/transport, food/beverage, defense, retail/consumer and digital communications.",
+    "why_it_matters_now": "Falling launch costs and proliferating satellite constellations are making space infrastructure a direct input to logistics, telecom and defense planning in 2026.",
+    "source": "McKinsey & World Economic Forum, 'Space: The $1.8 Trillion Opportunity for Global Economic Growth' (2024)",
+    "india_relevance": "ISRO's commercial launch services and India's growing private space sector are becoming meaningful export and investment niches.",
+    "active": true
+  },
+  {
+    "slug": "critical_minerals_race_for_the_energy_transition",
+    "name": "Critical Minerals Race for the Energy Transition",
+    "category": "climate",
+    "description": "McKinsey's Global Materials Perspective projects energy-transition material demand (copper, lithium, rare earths, nickel) growing at roughly 4.5% CAGR through 2035, even as most reserves sit outside the top-three producing countries for each mineral.",
+    "why_it_matters_now": "Export restrictions on critical minerals — now expanding beyond raw ore to scrap metal — are actively disrupting EV, battery and grid-equipment supply chains in 2025–2026.",
+    "source": "McKinsey, 'Global Materials Perspective 2025/2026'; WEF/McKinsey, 'Securing Minerals for the Energy Transition'",
+    "india_relevance": "India is pursuing critical-mineral supply agreements and domestic battery manufacturing to cut import dependence for its EV and renewables buildout.",
+    "active": true
+  },
+  {
+    "slug": "biopharma_s_patent_cliff_and_business_model_strain",
+    "name": "Biopharma's Patent Cliff & Business-Model Strain",
+    "category": "technology",
+    "description": "BCG finds biopharma shareholder returns flatlined near 0% from 2021–2025 (vs 16% for the S&P 500) even as pipelines accelerate; China now contributes roughly 30% of the global biotech pipeline, and preclinical company valuations collapsed from ~$500M (2021) to under $50M today.",
+    "why_it_matters_now": "A wave of major patent expirations through the late 2020s is forcing biopharma to rethink R&D funding just as AI-driven drug discovery compresses development timelines — both pressures are live in 2026.",
+    "source": "BCG, 'Biopharma's Patent Cliff Puts Costs Front and Center' (2025) / 'Reimagining Business Models: Biopharma Trends 2026' (Jan 2026)",
+    "india_relevance": "India's generics and biosimilars industry directly benefits as originator patents expire, while Indian biotech raises its own R&D profile.",
+    "active": true
+  },
+  {
+    "slug": "glp_1_anti_obesity_drug_economic_impact",
+    "name": "GLP-1 / Anti-Obesity Drug Economic Impact",
+    "category": "consumer",
+    "description": "Goldman Sachs Research estimated anti-obesity GLP-1 drugs could lift US GDP by roughly 0.4–1% depending on adoption (30–60 million users), via reduced lost work hours and obesity-related healthcare costs; a related note sized combined health-breakthrough GDP impact at 1.3%.",
+    "why_it_matters_now": "Oral GLP-1 formulations and expanding insurance coverage are pushing adoption from early-adopter niches into mass-market consumer health in 2026, already visible in food and restaurant earnings.",
+    "source": "Goldman Sachs Research, 'Obesity drugs are among breakthroughs forecast GDP' (2024)",
+    "india_relevance": "India faces a rising obesity/diabetes burden and could become both a major consumer market and a generic-manufacturing hub for these drugs.",
+    "active": true
+  },
+  {
+    "slug": "longevity_economy",
+    "name": "Longevity Economy",
+    "category": "consumer",
+    "description": "Morgan Stanley's research frames extended lifespans and healthier aging as reshaping healthcare, housing, consumer goods and financial planning, spanning AI-enabled healthcare cost reduction, senior housing demand and retirement-system redesign.",
+    "why_it_matters_now": "The ratio of working-age people to seniors in advanced economies and China is set to halve by 2050 (per McKinsey), making longevity-driven redesign an urgent 2026 issue, not a distant one.",
+    "source": "Morgan Stanley, 'The Longevity Effect' (November 2025); 'Four Standout Investment Themes for 2025'",
+    "india_relevance": "India's population is aging faster than its income growth in several states, an early test case for 'aging before getting rich.'",
+    "active": true
+  },
+  {
+    "slug": "demographic_inversion_youth_deficit",
+    "name": "Demographic Inversion / Youth Deficit",
+    "category": "other",
+    "description": "McKinsey Global Institute argues falling fertility — not aging per se — is the dominant driver of demographic change: two-thirds of the world's population now lives below replacement-level fertility (2.1), and the working-age-to-senior ratio in advanced economies and China will halve (roughly four-to-one to two-to-one) by 2050.",
+    "why_it_matters_now": "China, South Korea and much of Europe are already past the theoretical stage — labor shortages, pension strain and immigration policy are live 2026 political issues tied directly to this trend.",
+    "source": "McKinsey Global Institute, 'Dependency and depopulation? Confronting the consequences of a new demographic reality' (January 2025)",
+    "india_relevance": "India remains one of the few large economies with a youthful population, a demographic dividend McKinsey's own research frames as time-limited.",
+    "active": true
+  },
+  {
+    "slug": "global_capital_shortfall_from_aging_savers",
+    "name": "Global Capital Shortfall from Aging Savers",
+    "category": "other",
+    "description": "McKinsey Global Institute's 'coming demographic deficit' research projects a global household-savings shortfall as aging populations draw down assets rather than accumulate them, naming the US as the largest source of this gap (~$19 trillion) with Japan second (~$8 trillion).",
+    "why_it_matters_now": "As boomers in the US, Europe, Japan and China shift from saving to drawing down retirement assets through the late 2020s, global capital availability for investment could tighten structurally.",
+    "source": "McKinsey Global Institute, 'The coming demographic deficit'",
+    "india_relevance": "India's younger population and rising household savings rate could position it as a relative capital-surplus economy as advanced-economy savings shrink.",
+    "active": true
+  },
+  {
+    "slug": "ai_infrastructure_financing_and_the_rise_of_private_credit",
+    "name": "AI Infrastructure Financing & the Rise of Private Credit",
+    "category": "policy",
+    "description": "Blackstone's 2026 Investment Perspectives names AI investment (data centers, power, electrification) as the dominant 2026 macro force, arguing AI capex demand is outgrowing bank balance sheets and pushing financing into private credit and private markets.",
+    "why_it_matters_now": "Hyperscaler AI capex announced through 2025–2026 exceeds what public markets and bank lending alone can efficiently absorb, actively reshaping corporate financing structures.",
+    "source": "Blackstone, '2026 Investment Perspectives' (Office of the CIO, January 2026) / '2026 Mid-Year Investment Perspectives'",
+    "india_relevance": "Blackstone and peers explicitly name India a priority market for private capital deployment alongside their AI infrastructure thesis.",
+    "active": true
+  },
+  {
+    "slug": "five_mega_forces_reshaping_investment_portfolios",
+    "name": "Five Mega Forces Reshaping Investment Portfolios",
+    "category": "policy",
+    "description": "BlackRock's thematic framework organizes markets around five structural 'mega forces': digital disruption/AI, geopolitical fragmentation, the low-carbon transition, demographic divergence, and the future of finance — arguing these are permanently rewriting historical market relationships.",
+    "why_it_matters_now": "BlackRock argues 2025–2026 is when these forces are breaking long-standing correlations between inflation, rates and growth, forcing a rethink of portfolio construction.",
+    "source": "BlackRock Investment Institute, Global Outlook / 'Megatrends and Thematic Investing' framework",
+    "india_relevance": "BlackRock's framework explicitly treats demographic divergence as favoring younger-population economies like India relative to aging developed markets.",
+    "active": true
+  },
+  {
+    "slug": "multipolar_world_order_investment_lens",
+    "name": "Multipolar World Order (Investment Lens)",
+    "category": "policy",
+    "description": "Morgan Stanley's 2026 investment themes name 'The Multipolar World' alongside AI/technology diffusion and the future of energy, reflecting a shift from a US-centric to a multi-center global economic and security order investors must now price in directly.",
+    "why_it_matters_now": "Trade realignment, new regional blocs and shifting defense spending are actively repricing currencies, commodities and equities through 2026.",
+    "source": "Morgan Stanley, 'Four Key Investment Themes for 2026'",
+    "india_relevance": "India's strategic positioning between the US, China and Gulf states is a direct beneficiary of a less single-bloc-dependent order.",
+    "active": true
+  },
+  {
+    "slug": "superfluid_enterprise_the_reorganization_of_work",
+    "name": "Superfluid Enterprise: The Reorganization of Work",
+    "category": "other",
+    "description": "EY's Megatrends 2026 report frames 'superfluid enterprise' — organizations dissolving fixed functional silos and hierarchies for fluid, AI-augmented teams that reconfigure around tasks rather than roles — as one of two throughlines across its eight scenario-based megatrends.",
+    "why_it_matters_now": "Agentic AI adoption in 2026 is forcing companies to redesign org charts and workflows simultaneously, not simply automate existing processes.",
+    "source": "EY, 'Megatrends 2026' report",
+    "india_relevance": "India's large services/GCC workforce is a live testbed for these fluid, AI-augmented operating models as global enterprises restructure delivery here.",
+    "active": true
+  },
+  {
+    "slug": "capitalism_rebalanced",
+    "name": "Capitalism Rebalanced",
+    "category": "policy",
+    "description": "EY's Megatrends 2026 names 'capitalism rebalanced' as its second throughline, questioning whether shareholder primacy, global trade rules and tax systems must adapt to rising inequality, climate costs and geopolitical fragmentation.",
+    "why_it_matters_now": "Populism, wealth-tax debates and ESG backlash-and-rebound cycles are putting this question squarely on 2026 corporate and government agendas.",
+    "source": "EY, 'Megatrends 2026' report",
+    "india_relevance": "India's debates over labor codes and extending social security to gig workers echo this global rebalancing conversation.",
+    "active": true
+  },
+  {
+    "slug": "five_global_shifts_reshaping_the_world",
+    "name": "Five Global Shifts Reshaping the World",
+    "category": "other",
+    "description": "PwC's November 2025 Megatrends report identifies five interacting global shifts — climate change, technological disruption, demographic shifts, a fracturing world, and social instability — arguing feedback loops between them are accelerating change faster than earlier forecasts anticipated.",
+    "why_it_matters_now": "PwC explicitly argues these trends compound each other faster than expected, making 2026 planning that treats them as independent variables likely to be wrong.",
+    "source": "PwC, 'Megatrends: Five global shifts reshaping the world we live in' (November 2025)",
+    "india_relevance": "General/global — India sits at the intersection of several shifts (climate vulnerability, demographic dividend, fracturing trade order) simultaneously.",
+    "active": true
+  },
+  {
+    "slug": "digital_trust_and_cybersecurity_as_revenue_drivers",
+    "name": "Digital Trust & Cybersecurity as Revenue Drivers",
+    "category": "technology",
+    "description": "McKinsey research finds 'digital trust leader' companies are 1.6x more likely to see revenue and EBIT growth of at least 10%, while 40% of surveyed consumers say they've stopped doing business with a company after a data-protection failure; newer McKinsey work renames cybersecurity 'cybersecurity and trustworthy systems' to address AI agents as a new identity/access risk.",
+    "why_it_matters_now": "Autonomous AI agents acting on company systems in 2026 are creating new classes of access and identity risk that legacy cybersecurity frameworks weren't built for.",
+    "source": "McKinsey, 'Why Digital Trust Truly Matters'; McKinsey Technology Trends Outlook (cybersecurity chapter)",
+    "india_relevance": "India's rapid digitization of finance (UPI) and government services makes digital trust and cyber-resilience a national-scale, not just corporate, priority.",
+    "active": true
+  },
+  {
+    "slug": "upi_style_real_time_payments_going_global",
+    "name": "UPI-Style Real-Time Payments Going Global",
+    "category": "technology",
+    "description": "BCG and India's NPCI jointly found UPI represents roughly 50% of global real-time payment transaction volume and 84% of India's retail digital payments across 99%+ of India's pin codes, positioning India's rails as a model other countries are now adapting.",
+    "why_it_matters_now": "Several countries are actively adapting UPI-like rails in 2025–2026, while BCG separately projects real-time payment growth moderating to ~4% annually, shifting the next phase toward lending and merchant services.",
+    "source": "BCG & NPCI, 'UPI: The Global Benchmark for Digital Payments' (October 2025); BCG Global Payments Report (Sept 2025)",
+    "india_relevance": "This is an India-originated, India-led trend; McKinsey notes UPI's growth is pressuring Indian banks and fintechs to find revenue beyond payments.",
+    "active": true
+  },
+  {
+    "slug": "india_s_global_capability_centers_gcc_boom",
+    "name": "India's Global Capability Centers (GCC) Boom",
+    "category": "technology",
+    "description": "India's GCC sector — multinationals' in-house tech, R&D and operations hubs — is projected (per McKinsey-linked research) to reach roughly $105 billion in revenue and employ around 2.8 million people by 2030, evolving from cost-arbitrage back offices into AI-native innovation hubs.",
+    "why_it_matters_now": "EY's November 2025 GCC Pulse Survey finds rapid 2025–2026 adoption of agentic AI and enterprise-grade automation inside these centers, marking a structural shift in their role.",
+    "source": "McKinsey (cited in Indian business press, 2025); EY, 'Global Capability Center (GCC) Pulse Survey' (November 2025)",
+    "india_relevance": "This trend is fundamentally India-centric — India hosts the large majority of the world's GCCs and is the testing ground for its AI-era evolution.",
+    "active": true
+  },
+  {
+    "slug": "india_s_rising_consumer_class_and_retail_boom",
+    "name": "India's Rising Consumer Class & Retail Boom",
+    "category": "consumer",
+    "description": "BCG's 'Winning in Bharat & India: The Retail Kaleidoscope' (2025) finds India's retail market reshaped by rising affluence, a growing middle class, more women in the workforce, and a shifting age structure in which the 45+ cohort becomes the largest consumer segment within a decade.",
+    "why_it_matters_now": "BCG separately finds India among the world's most optimistic consumer markets as of December 2025, with easing inflation directly shaping 2026 consumption.",
+    "source": "BCG, 'Winning in Bharat & India: The Retail Kaleidoscope' (2025)",
+    "india_relevance": "This is an explicitly India-specific trend — the core domestic consumer growth story underpinning India's retail and consumption sectors.",
+    "active": true
+  },
+  {
+    "slug": "africa_s_rising_role_in_global_supply_chains",
+    "name": "Africa's Rising Role in Global Supply Chains",
+    "category": "policy",
+    "description": "BCG's 2025 analysis highlights Africa's growing strategic importance in global supply chains and trade as part of the broader Global South reallocation, even as US tariff threats put up to 2% of some African economies' GDP (e.g., South Africa) at risk.",
+    "why_it_matters_now": "Companies diversifying away from China-concentrated sourcing in 2025–2026 are increasingly evaluating African manufacturing and critical-minerals capacity as a genuine alternative.",
+    "source": "BCG, 'BCG report shows strategic importance of Africa in global supply chains' (2025)",
+    "india_relevance": "India is deepening trade and investment ties with Africa (pharma exports, payment-rail exports, critical minerals) as both regions rise together.",
+    "active": true
+  },
+  {
+    "slug": "circular_economy_and_resource_productivity",
+    "name": "Circular Economy & Resource Productivity",
+    "category": "climate",
+    "description": "McKinsey's long-running circular-economy research estimates material-efficiency gains worth more than $1 trillion a year in potential value, spanning recycling, remanufacturing and extended product life across plastics, batteries and textiles.",
+    "why_it_matters_now": "Extended producer-responsibility regulation (especially in the EU) and critical-minerals supply constraints are turning circularity from a sustainability talking point into a cost and supply-security necessity in 2026.",
+    "source": "McKinsey, 'Mapping the benefits of a circular economy' / 'Remaking the industrial economy'",
+    "india_relevance": "India's Extended Producer Responsibility rules for plastics/e-waste and its EV battery-recycling push make circularity an active regulatory priority.",
+    "active": true
+  },
+  {
+    "slug": "climate_driven_reconfiguration_of_global_trade",
+    "name": "Climate-Driven Reconfiguration of Global Trade",
+    "category": "climate",
+    "description": "PwC's Megatrends research links climate change directly to broader 'geoeconomic reconfiguration,' arguing climate impacts, technological disruption and fracturing geopolitics are now mutually reinforcing forces reshaping where companies locate production and source inputs.",
+    "why_it_matters_now": "2025–2026 carbon border taxes (e.g., the EU's CBAM), water-stressed manufacturing hubs, and weather-disrupted logistics are making climate risk a trade-policy issue simultaneously with a physical one.",
+    "source": "PwC, 'Climate, tech, fracturing geopolitics driving global geoeconomic reconfiguration' (2025), citing PwC Megatrends November 2025",
+    "india_relevance": "India's exporters face rising exposure to carbon border adjustment mechanisms in the EU and other climate-linked trade barriers.",
+    "active": true
+  },
+  {
+    "slug": "weaponization_of_trade_policy_economic_nationalism",
+    "name": "Weaponization of Trade Policy / Economic Nationalism",
+    "category": "policy",
+    "description": "BCG's Ten Forces report names sharp US tariff increases, deregulation-driven reshoring, and a more transactional US foreign-policy posture as a defining 2025–2026 force, part of a broader rise in economic nationalism across major economies.",
+    "why_it_matters_now": "Tariff and export-control decisions made through 2025–2026 are repricing global supply chains and corporate capex plans in real time.",
+    "source": "BCG, 'Ten Forces Reshaping Global Business' (2025)",
+    "india_relevance": "India must calibrate trade policy and bilateral deals (US, UK, EU) carefully as major economies turn more protectionist simultaneously.",
+    "active": true
+  },
+  {
+    "slug": "sovereign_ai_and_tech_fragmentation",
+    "name": "Sovereign AI & Tech Fragmentation",
+    "category": "technology",
+    "description": "Bain's Technology Report 2025 ('Sovereign Tech in a Fragmented World') frames semiconductors as the pressure point at the center of today's geopolitical tensions, arguing technology decoupling between major blocs is accelerating but remains uneven and far from complete.",
+    "why_it_matters_now": "Export-control regimes on advanced chips and AI models are pushing countries to pursue 'sovereign AI' compute and model capabilities in 2026 rather than rely on a single bloc's tech stack.",
+    "source": "Bain & Company, 'Sovereign Tech in a Fragmented World: Technology Report 2025'",
+    "india_relevance": "India's sovereign AI compute mission (IndiaAI Mission, domestic GPU clusters) is a direct manifestation of this fragmentation.",
+    "active": true
+  },
+  {
+    "slug": "gen_z_s_pragmatic_idealism_in_the_workplace",
+    "name": "Gen Z's Pragmatic Idealism in the Workplace",
+    "category": "other",
+    "description": "Younger workers increasingly say they want employers whose values align with their own, but EY and Deloitte surveys find they weigh this pragmatically against pay and job security; nearly half of both Gen Z and millennials say they've left a job over values misalignment.",
+    "why_it_matters_now": "As labor markets cool in 2026, employers are testing whether values-based branding still matters when job security becomes scarcer — a live retention-strategy tension.",
+    "source": "EY, 'US Generation Survey' (2025); Deloitte, '2025 Gen Z and Millennial Survey'",
+    "india_relevance": "India's large, young urban workforce (IT, GCC, startups) is a key battleground for this values-versus-pay tension as hiring slows in 2026.",
+    "active": true
+  },
+  {
+    "slug": "quantum_computing_s_commercial_inflection",
+    "name": "Quantum Computing's Commercial Inflection",
+    "category": "technology",
+    "description": "McKinsey's Technology Trends Outlook tracks quantum technologies as one of 13 frontier trends, noting accelerating investment and early commercial use cases in cryptography, materials science and optimization, even as large-scale fault-tolerant quantum computing remains years away.",
+    "why_it_matters_now": "2025–2026 has seen major cloud providers and national programs sharply increase quantum compute investment, pulling forward commercial pilot timelines.",
+    "source": "McKinsey, Technology Trends Outlook 2025",
+    "india_relevance": "India's National Quantum Mission is funding domestic quantum computing and communication research as part of this global race.",
+    "active": true
+  },
+  {
+    "slug": "advanced_connectivity_5g_advanced_6g_buildout",
+    "name": "Advanced Connectivity (5G-Advanced/6G Buildout)",
+    "category": "technology",
+    "description": "McKinsey's tech-trends research tracks advanced connectivity — 5G-Advanced rollout and early 6G research — as a frontier trend enabling the low-latency, high-bandwidth networks that AI, autonomous systems and immersive technologies depend on.",
+    "why_it_matters_now": "Telecom operators are making multi-year capex decisions on network upgrades now, in 2026, to support surging AI and IoT traffic.",
+    "source": "McKinsey, Technology Trends Outlook 2025",
+    "india_relevance": "India's fast 5G rollout positions its telecom sector as both infrastructure provider and testbed for monetizing advanced connectivity.",
+    "active": true
+  },
+  {
+    "slug": "rapid_and_quick_commerce_reshaping_retail",
+    "name": "Rapid & Quick Commerce Reshaping Retail",
+    "category": "consumer",
+    "description": "BCG projects India's 'rapid commerce' segment (4–6 hour delivery, sitting between quick commerce and standard e-commerce) becoming a $20+ billion GMV opportunity by 2030; Bain's 'How India Shops Online' finds quick commerce already over two-thirds of e-grocery orders and ~10% of total e-retail spend, growing 40%+ annually through 2030.",
+    "why_it_matters_now": "Categories beyond groceries — skincare, electronics, fashion — are now fueling same-day/rapid delivery demand, forcing retailers to redesign logistics networks in 2026.",
+    "source": "BCG & DTDC, 'The Emergence of Rapid Commerce in India' (2025); Bain, 'How India Shops Online' (2025/2026)",
+    "india_relevance": "This is an explicitly India-centric and India-led consumer-retail trend, among the fastest-growing quick-commerce markets globally.",
+    "active": true
+  },
+  {
+    "slug": "expansion_of_the_emerging_market_middle_class",
+    "name": "Expansion of the Emerging-Market Middle Class",
+    "category": "consumer",
+    "description": "Oxford Economics projects emerging-market middle-class households roughly doubling from 354 million (2024) to 687 million by 2034, with nearly half of that growth concentrated in China, alongside substantial expansion across South and Southeast Asia.",
+    "why_it_matters_now": "This decade-long consumption shift is already redirecting global consumer-goods investment toward emerging Asia rather than saturated developed markets, a reallocation actively underway in 2026.",
+    "source": "Oxford Economics, 'The Future of the Middle Class in Emerging Markets' (October 2024)",
+    "india_relevance": "India is one of the largest contributors to this emerging-market middle-class expansion outside China, per the same research.",
+    "active": true
+  },
+  {
+    "slug": "value_seeking_shift_in_china_s_consumer_market",
+    "name": "Value-Seeking Shift in China's Consumer Market",
+    "category": "consumer",
+    "description": "Bain's China Shopper Report finds premiumization stalling broadly in China's FMCG market — 2024 average selling prices fell even as volumes grew, with premium-tier value shrinking in facial tissue, packaged water, skincare and yogurt as shoppers shift to private-label and value brands; 2025 data shows continued value-seeking behavior spreading to lower-tier cities and older households.",
+    "why_it_matters_now": "This marks a structural reversal of the premiumization narrative that drove China consumer strategy for a decade, forcing global brands to rebuild their China go-to-market models in 2026.",
+    "source": "Bain & Company / Worldpanel, 'China Shopper Report 2025' (Vol. 1) and 'China Shopper Report 2026'",
+    "india_relevance": "General/global — though it is a cautionary signal for brands assuming India's rising middle class will automatically replicate China's earlier premiumization trajectory.",
+    "active": true
+  },
+  {
+    "slug": "the_sustainability_intention_action_gap",
+    "name": "The Sustainability Intention-Action Gap",
+    "category": "consumer",
+    "description": "BCG's consumer-sustainability research (surveying ~19,000 consumers across eight countries) finds up to 80% of consumers claim concern about sustainability, but 70% are wary of corporate sustainability claims, and actual willingness to pay more is low (as low as 12% in some markets) — a persistent gap between stated preference and purchase behavior.",
+    "why_it_matters_now": "As 'greenhushing' and ESG-backlash dynamics collide with real climate-driven cost pressures in 2026, brands must navigate consumers who say they want sustainability but shop mostly on price and functional need.",
+    "source": "BCG, 'Consumers Are the Key to Taking Green Mainstream' / 'Making Sustainable Products Mainstream'",
+    "india_relevance": "General/global — relevant to India's own rapidly growing but price-sensitive consumer base as sustainable product categories scale up.",
+    "active": true
+  }
+]

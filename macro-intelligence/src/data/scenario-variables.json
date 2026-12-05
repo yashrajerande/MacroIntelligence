@@ -1,0 +1,362 @@
+[
+  {
+    "slug": "china_trajectory",
+    "name": "China Trajectory",
+    "category": "geopolitical",
+    "pole_a": {
+      "label": "China: Technological Superpower Consolidation",
+      "description": "China achieves durable self-sufficiency in semiconductors, AI, and advanced manufacturing, cements dominance in EVs/batteries/solar, and uses export-led deflation to out-compete rivals globally, consolidating itself as the world's manufacturing and technological center of gravity."
+    },
+    "pole_b": {
+      "label": "China: Structural Debt-Deflation Crisis",
+      "description": "Property-sector deleveraging, local-government debt overhang, and demographic decline tip into a sustained deflationary spiral and hard landing, forcing Beijing into disorderly capital controls and a sharp, multi-year growth slowdown."
+    },
+    "probability_note": "A full decade-defining swing in either direction is low-probability in any single year given policy buffers and capital controls, but the stakes (China is ~17-18% of world GDP and India's largest trading partner in goods) make either tail outcome systemically severe.",
+    "india_impact_if_pole_a": "Intensified Chinese export dumping (steel, solar, EVs, chemicals) widens India's trade deficit and pressures domestic manufacturing under 'Make in India,' while India faces harder terms in any tech/supply-chain negotiations with a more dominant Beijing.",
+    "india_impact_if_pole_b": "A Chinese hard landing crashes global commodity demand (helping India's import bill) but also triggers a global risk-off wave, FPI outflows from Indian equities/debt, and disrupts India's electronics and solar-input import chains that remain China-dependent.",
+    "source": "Eurasia Group, Top Risks 2026 ('China's deflation trap', Risk #7) — https://www.eurasiagroup.net/issues/top-risks-2026; IMF Article IV framework on China spillovers",
+    "active": true
+  },
+  {
+    "slug": "taiwan_strait_conflict",
+    "name": "Taiwan Strait Conflict",
+    "category": "geopolitical",
+    "pole_a": {
+      "label": "Coercive Absorption Without Major War",
+      "description": "China achieves effective control over Taiwan through blockade, quarantine, or political coercion short of full-scale war, forcing a fait accompli that the US and allies do not militarily reverse."
+    },
+    "pole_b": {
+      "label": "Kinetic US-China Conflict Over Taiwan",
+      "description": "A miscalculation, blockade-turned-war, or accident triggers direct US-China military conflict, disrupting the Indo-Pacific and triggering a global semiconductor supply shock (TSMC)."
+    },
+    "probability_note": "Eurasia Group's 2026 Top Risks notably does NOT list direct US-China war as a top-10 risk this year, underscoring genuinely low near-term probability, but the severity (TSMC produces ~90% of advanced logic chips) makes it a standard tail-risk fixture in every major geopolitical framework.",
+    "india_impact_if_pole_a": "A coercive, non-kinetic resolution still triggers a scramble to diversify chip supply chains (benefiting India's semiconductor-fab push and 'China+1' positioning) alongside a regional security realignment that pulls India further into Quad-aligned deterrence commitments.",
+    "india_impact_if_pole_b": "Open conflict would halt advanced chip supply globally, crash Indian tech/electronics manufacturing and exports, spike shipping insurance and energy costs through Indo-Pacific chokepoints, and force India to navigate an acute non-alignment dilemma with both the US and China.",
+    "source": "Eurasia Group, Top Risks 2026 (explicit mention that US-China conflict is 'not even a top risk' this cycle) — https://www.eurasiagroup.net/issues/top-risks-2026; CSIS/RAND Taiwan wargame literature (named, not re-verified live)",
+    "active": true
+  },
+  {
+    "slug": "us_fiscal_and_debt_sustainability",
+    "name": "US Fiscal and Debt Sustainability",
+    "category": "economic",
+    "pole_a": {
+      "label": "Bond Market Revolt / Debt Crisis",
+      "description": "Markets lose confidence in US fiscal trajectory; Treasury yields spike sharply, forcing abrupt, politically chaotic austerity and a disorderly repricing of 'risk-free' global benchmark assets."
+    },
+    "pole_b": {
+      "label": "Financial Repression / Inflationary Debasement",
+      "description": "The US manages its debt burden by tolerating persistently above-target inflation and suppressed real rates (implicit default via currency debasement) rather than through fiscal consolidation or a market crisis."
+    },
+    "probability_note": "US Treasuries remain the world's deepest, most liquid safe asset, making a full-blown crisis low-probability in any given year, but Eurasia Group flags unprecedented US economic interventionism in 2026 as a structural risk amplifier, and debt-to-GDP trajectories keep tail risk non-negligible.",
+    "india_impact_if_pole_a": "A US bond crisis would spike global risk-free rates, triggering sharp FPI outflows from Indian debt/equity markets, rupee depreciation, and imported-inflation pressure via costlier dollar funding for Indian corporates and banks.",
+    "india_impact_if_pole_b": "Sustained US financial repression keeps global real rates low, which could support capital flows into higher-yielding Indian assets, but a weaker, more volatile dollar also complicates RBI's reserve management and import-pricing stability.",
+    "source": "Eurasia Group, Top Risks 2026 ('State capitalism with American characteristics', Risk #6) — https://www.eurasiagroup.net/issues/top-risks-2026; IMF Article IV US fiscal risk framework (named, not re-verified live this session)",
+    "active": true
+  },
+  {
+    "slug": "dollar_reserve_currency_regime",
+    "name": "Dollar Reserve Currency Regime",
+    "category": "economic",
+    "pole_a": {
+      "label": "Dollar Weaponization Intensifies",
+      "description": "The US increasingly uses SWIFT access, sanctions, and secondary-sanctions threats as geopolitical tools, and the dollar's reserve-currency dominance persists or even strengthens as the least-bad option for global trade settlement."
+    },
+    "pole_b": {
+      "label": "Rapid, Disorderly De-dollarization",
+      "description": "A critical mass of trade (BRICS+, commodity trade, bilateral swap lines) shifts abruptly away from dollar settlement, triggering a destabilizing, non-linear decline in the dollar's reserve share and global payments role."
+    },
+    "probability_note": "Network effects in trade invoicing and capital markets make either an abrupt weaponization escalation or a rapid de-dollarization structurally low-probability in the near term, yet both are actively discussed in central-bank reserve-diversification literature as live tail scenarios.",
+    "india_impact_if_pole_a": "Intensified dollar weaponization raises compliance and sanctions-exposure risk for Indian firms trading with Russia, Iran, or other sanctioned counterparties, complicating India's strategic autonomy and energy-sourcing diversification.",
+    "india_impact_if_pole_b": "A disorderly de-dollarization would roil global FX and bond markets precisely while India is mid-transition on its own rupee-internationalization and local-currency-settlement push, creating both opportunity (faster rupee trade settlement adoption) and acute near-term volatility risk.",
+    "source": "BIS/IMF reserve-currency and de-dollarization research notes (named framework; not independently re-verified live this session); Eurasia Group 2026 'state capitalism' context — https://www.eurasiagroup.net/issues/top-risks-2026",
+    "active": true
+  },
+  {
+    "slug": "ai_capability_discontinuity",
+    "name": "AI Capability Discontinuity",
+    "category": "technological",
+    "pole_a": {
+      "label": "Rapid Capability Breakthrough",
+      "description": "A discontinuous jump in AI capability (approaching general-purpose autonomous reasoning/agentic systems) arrives faster than institutions can govern, concentrating economic and political power in a handful of AI labs and states, with extractive business models destabilizing labor markets and democratic institutions."
+    },
+    "pole_b": {
+      "label": "AI Capex Bust / Capability Plateau",
+      "description": "AI capability growth plateaus well short of expectations while hundreds of billions in data-center, chip, and power capex have already been committed, triggering a financial unwind across AI-linked credit, equities, and power-infrastructure investment."
+    },
+    "probability_note": "Either a true discontinuity or a full capex-bust unwind within a short window is low-probability given how incrementally AI capability has progressed and how diversified AI-linked capital now is, but both scenarios are explicitly flagged by market commentators and Eurasia Group as live 2026 tail risks.",
+    "india_impact_if_pole_a": "A capability discontinuity accelerates disruption of India's large IT-services and BPO export sector (a major forex earner and employer), while also offering India's AI-skilled workforce and Digital Public Infrastructure stack a chance to leapfrog in applied-AI adoption.",
+    "india_impact_if_pole_b": "An AI capex bust would hit global tech valuations and FPI flows into Indian IT/tech stocks, cool India's nascent AI-datacenter and GPU-import investment pipeline, but also reduce near-term disruption pressure on IT-services employment.",
+    "source": "Eurasia Group, Top Risks 2026 ('AI eats its users', Risk #8) — https://www.eurasiagroup.net/issues/top-risks-2026; WEF Global Risks Report 2025 ('adverse outcomes of AI technologies', fastest-rising 10-year risk) — https://www.weforum.org/publications/global-risks-report-2025/in-full/",
+    "active": true
+  },
+  {
+    "slug": "climate_transition_outcome",
+    "name": "Climate Transition Outcome",
+    "category": "climate",
+    "pole_a": {
+      "label": "Accelerated Green Transition / Stranded-Asset Shock",
+      "description": "An abrupt global acceleration in decarbonization policy and technology (carbon border taxes, rapid EV/renewables scaling) strands fossil-fuel assets faster than economies can adjust, hitting coal- and oil-dependent revenue bases hard."
+    },
+    "pole_b": {
+      "label": "Failed Transition / Physical Overshoot",
+      "description": "The world materially overshoots 1.5-2°C pathways; extreme weather, heat stress, and climate volatility intensify faster than adaptation investment, which the WEF ranks as the single most severe global risk on a 10-year horizon."
+    },
+    "probability_note": "Current policy trajectories make a true 'disorderly-but-successful' transition shock and a full physical-overshoot crisis both lower-probability than a muddling-through middle path in any single year, but the NGFS/BIS stress-testing literature treats both tails as the standard bookends of climate scenario analysis.",
+    "india_impact_if_pole_a": "A rapid transition shock pressures India's coal-dependent power sector and coal-mining states (jobs, state revenue) and raises the cost of capital for carbon-intensive Indian industry (steel, cement) facing EU-style carbon border adjustments on exports.",
+    "india_impact_if_pole_b": "Physical overshoot intensifies monsoon volatility, heat stress on agriculture and labor productivity, and water stress across the Indo-Gangetic plain, directly threatening India's food security, rural incomes, and inflation stability.",
+    "source": "BIS FSI Insights No. 34 and NGFS Guide to Climate Scenario Analysis (orderly/disorderly/hot-house-world taxonomy) — https://www.bis.org/fsi/publ/insights34.pdf, https://www.dnb.nl/media/3opjykmy/ngfs_guide_scenario_analysis_final.pdf; WEF Global Risks Report 2025 (extreme weather, #1 10-yr risk) — https://www.weforum.org/publications/global-risks-report-2025/in-full/",
+    "active": true
+  },
+  {
+    "slug": "biodiversity_and_earth_system_tipping_points",
+    "name": "Biodiversity and Earth-System Tipping Points",
+    "category": "climate",
+    "pole_a": {
+      "label": "Earth-System Tipping Cascade",
+      "description": "Interlinked tipping points (monsoon circulation disruption, Amazon dieback, ice-sheet destabilization) trigger cascading ecosystem-service collapse, which the WEF flags as the biodiversity/ecosystem-collapse risk rising fastest on the 10-year horizon."
+    },
+    "pole_b": {
+      "label": "Managed Stabilization / Nature-Positive Rebound",
+      "description": "Large-scale ecosystem restoration, biodiversity-credit markets, and coordinated land/ocean management succeed in stabilizing or reversing degradation trends well ahead of prior trajectories."
+    },
+    "probability_note": "Tipping-point science carries deep uncertainty about exact thresholds and timing, making near-term realization of either extreme low-probability, but the irreversibility of ecosystem tipping points is precisely why climate scientists and the WEF treat this as a distinct, severe-consequence risk from ordinary climate variability.",
+    "india_impact_if_pole_a": "Monsoon-circulation disruption specifically threatens India's rain-fed agriculture (still ~40%+ of employment), groundwater recharge, and Himalayan glacial-melt-fed river systems that underpin food and water security for over a billion people.",
+    "india_impact_if_pole_b": "A nature-positive rebound would support India's reforestation and biodiversity commitments, open new green-finance and carbon-credit revenue streams, and improve long-run agricultural resilience and water-table stability.",
+    "source": "WEF Global Risks Report 2025 (biodiversity loss and ecosystem collapse, #6 10-year risk) — https://www.weforum.org/publications/global-risks-report-2025/in-full/",
+    "active": true
+  },
+  {
+    "slug": "middle_east_energy_shock",
+    "name": "Middle East Energy Shock",
+    "category": "geopolitical",
+    "pole_a": {
+      "label": "Strait of Hormuz Closure / Supply Shock",
+      "description": "A regional conflict disrupts tanker traffic through the Strait of Hormuz, spiking crude prices toward $120-150+/barrel and triggering a global stagflationary shock, as modeled by Goldman Sachs in its India downgrade scenarios."
+    },
+    "pole_b": {
+      "label": "Durable Gulf Peace / Oil Glut Collapse",
+      "description": "A sustained regional de-escalation combined with oversupply (OPEC+ discipline breaking down, non-OPEC supply surge) crashes oil prices and destabilizes Gulf state fiscal positions and labor-market demand."
+    },
+    "probability_note": "Gulf states have strong incentives to avoid both extremes (war that threatens their own oil infrastructure, and a price collapse that blows their fiscal budgets), making either tail outcome low-probability in the near term despite recurring regional tension.",
+    "india_impact_if_pole_a": "India imports ~85% of its crude; a Hormuz-driven oil shock directly widens India's current account deficit, pressures the rupee, and forces difficult choices between fuel subsidies and inflation control — Goldman Sachs cut its 2026 India growth forecast to 5.9% citing exactly this channel.",
+    "india_impact_if_pole_b": "A sharp oil-price collapse would ease India's import bill and inflation, but a resulting Gulf fiscal crunch threatens remittance flows and jobs for the roughly 9 million Indian workers in the GCC, a major forex and household-income channel for Kerala, UP, and other sending states.",
+    "source": "Goldman Sachs India research note on Middle East conflict and oil-shock growth impact — https://www.goldmansachs.com/insights/articles/the-outlook-for-indias-stock-market-amid-the-middle-east-conflict; Bernstein India geopolitical setback scenario — https://timesofoman.com/article/169973-geopolitical-turmoil-puts-indias-economy-at-risk-of-3-4-year-setback-bernstein",
+    "active": true
+  },
+  {
+    "slug": "major_cyber_conflict_on_critical_infrastructure",
+    "name": "Major Cyber Conflict on Critical Infrastructure",
+    "category": "technological",
+    "pole_a": {
+      "label": "State-on-State Infrastructure Cyberwar",
+      "description": "A state-sponsored cyberattack cripples power grids, financial clearing systems, or telecom networks in a major economy as an instrument of geopolitical coercion, consistent with WEF's ranking of cyber espionage/warfare among the top 5 two-year risks."
+    },
+    "pole_b": {
+      "label": "Systemic Ransomware-Driven Financial Contagion",
+      "description": "A non-state criminal ransomware campaign scales to hit multiple interconnected financial institutions or payment-clearing infrastructure simultaneously, triggering a liquidity and trust crisis distinct from state-directed cyberwar."
+    },
+    "probability_note": "Cyber-defense investment and redundancy have risen sharply at critical infrastructure operators, making a truly systemic, cascading breach low-probability in any given year even as attack frequency and sophistication both keep rising.",
+    "india_impact_if_pole_a": "A state-directed cyberattack on power or financial infrastructure (India has already seen grid-targeting incidents attributed to state actors) would disrupt India's heavily digitized UPI payments ecosystem and banking system, with outsized impact given India's digital-first retail finance model.",
+    "india_impact_if_pole_b": "A systemic ransomware event hitting correspondent banks or clearing houses globally would freeze cross-border trade finance and remittance processing that Indian exporters, IT-services firms, and NRI remittance flows depend on.",
+    "source": "WEF Global Risks Report 2025 (cyber espionage and warfare, #5 two-year risk) — https://www.weforum.org/publications/global-risks-report-2025/in-full/",
+    "active": true
+  },
+  {
+    "slug": "global_pandemic_recurrence",
+    "name": "Global Pandemic Recurrence",
+    "category": "social",
+    "pole_a": {
+      "label": "High-Lethality Novel Pathogen ('Disease X')",
+      "description": "A novel, highly transmissible and lethal pathogen emerges and spreads faster than containment measures, forcing COVID-scale lockdowns and triggering acute global supply-chain and demand shocks."
+    },
+    "pole_b": {
+      "label": "Antimicrobial Resistance ('Silent Pandemic')",
+      "description": "Drug-resistant infections become increasingly untreatable as antibiotic efficacy erodes globally, producing a slow-burn rise in mortality and healthcare-system strain rather than a single acute shock event."
+    },
+    "probability_note": "Both scenarios are flagged repeatedly by WHO and pandemic-preparedness bodies as low-annual-probability but near-certain-eventually events, distinct in their acute-shock versus slow-burn transmission mechanisms.",
+    "india_impact_if_pole_a": "As the world's largest vaccine manufacturer and most densely populated major economy, India would face severe public-health strain but also significant upside as a global vaccine/generic-drug production hub if it can scale response manufacturing quickly.",
+    "india_impact_if_pole_b": "Rising antimicrobial resistance would disproportionately strain India's healthcare system given high infectious-disease burden and widespread antibiotic misuse, raising long-run healthcare costs and workforce productivity losses without a single triggering shock to galvanize policy response.",
+    "source": "WHO pandemic-preparedness and antimicrobial-resistance frameworks; WEF Global Risks Report (infectious disease as a recurring societal risk category) (named frameworks; not independently re-verified live this session)",
+    "active": true
+  },
+  {
+    "slug": "water_and_food_security_crisis",
+    "name": "Water and Food Security Crisis",
+    "category": "climate",
+    "pole_a": {
+      "label": "Transboundary Water Weaponization",
+      "description": "Upstream states increasingly use river diversion, dam construction, or treaty suspension as geopolitical leverage over downstream rivals — Eurasia Group's 2026 'water weapon' risk, directly echoed by India's own 2025 suspension of elements of the Indus Waters Treaty with Pakistan."
+    },
+    "pole_b": {
+      "label": "Multi-Breadbasket Climate Failure",
+      "description": "Simultaneous crop failures across multiple major grain-exporting regions (driven by correlated climate extremes) trigger a synchronized global food-price spike, distinct from any single weaponization act."
+    },
+    "probability_note": "A sustained, successful weaponization campaign or a true simultaneous multi-breadbasket failure are both low-probability in any given year (most water disputes stay below the threshold of full treaty rupture, and global grain production is still geographically diversified), but both are explicitly named as rising-severity risks in current geopolitical-risk literature.",
+    "india_impact_if_pole_a": "India itself sits on both sides of this risk — as a downstream state vulnerable to Chinese control of Brahmaputra headwaters, and as an upstream state that has already leveraged Indus Waters Treaty suspension against Pakistan, making this a live bilateral and regional flashpoint.",
+    "india_impact_if_pole_b": "A synchronized global grain-supply failure would spike India's food-import costs and domestic food inflation, straining the public food-subsidy system and rural household budgets even though India is largely food self-sufficient in staples.",
+    "source": "Eurasia Group, Top Risks 2026 ('The water weapon', Risk #10) — https://www.eurasiagroup.net/issues/top-risks-2026",
+    "active": true
+  },
+  {
+    "slug": "india_pakistan_military_escalation",
+    "name": "India-Pakistan Military Escalation",
+    "category": "geopolitical",
+    "pole_a": {
+      "label": "Sustained Conventional Escalation",
+      "description": "A terror attack, border incident, or water-treaty dispute escalates into sustained cross-border military confrontation between two nuclear-armed states, well beyond the short, contained strikes seen in prior crises."
+    },
+    "pole_b": {
+      "label": "Durable Strategic Normalization",
+      "description": "A comprehensive normalization — resumed trade, restored water-sharing cooperation, and a durable de-escalation framework — fundamentally resets the bilateral relationship after decades of hostility."
+    },
+    "probability_note": "Both a sustained war and a comprehensive normalization are low-probability given entrenched domestic political incentives on both sides favoring managed hostility over either extreme, but the nuclear dimension makes the escalation tail especially severe.",
+    "india_impact_if_pole_a": "Sustained conflict would force a sharp reallocation of fiscal resources to defense, spook foreign investors, disrupt northern-state agriculture and trade, and risk nuclear-crisis-driven global capital flight from Indian assets.",
+    "india_impact_if_pole_b": "Durable normalization would open new trade and connectivity corridors, reduce India's defense-spending burden over time, and materially de-risk India's sovereign credit and investment profile for international capital.",
+    "source": "Pattern consistent with Eurasia Group and major bank geopolitical-risk frameworks that treat nuclear-armed-neighbor conflict as a standard tail-risk category (named pattern; specific India-Pakistan 2026 framework not independently re-verified live this session)",
+    "active": true
+  },
+  {
+    "slug": "india_china_rivalry_trajectory",
+    "name": "India-China Rivalry Trajectory",
+    "category": "geopolitical",
+    "pole_a": {
+      "label": "Border Conflict Escalation",
+      "description": "Unresolved Line of Actual Control disputes escalate into a broader military clash, echoing the 2020 Galwan incident but at larger scale, disrupting the fragile post-2020 disengagement."
+    },
+    "pole_b": {
+      "label": "Strategic Rapprochement",
+      "description": "Border resolution talks succeed, trade and investment restrictions ease, and India re-opens to Chinese capital and supply chains after years of restricted engagement."
+    },
+    "probability_note": "Both sides have strong incentives to avoid open conflict (nuclear risk, economic interdependence) while genuine rapprochement is also politically difficult domestically in India given 2020 border tensions, making both tails low-probability but high-stakes given India's reliance on Chinese intermediate-goods imports.",
+    "india_impact_if_pole_a": "Renewed border conflict would force further defense-spending increases, accelerate costly supply-chain decoupling from China (where India still depends heavily on Chinese APIs, electronics components, and solar inputs), and disrupt Himalayan border-state economies.",
+    "india_impact_if_pole_b": "Rapprochement would ease input costs for Indian manufacturing (electronics, pharma APIs, solar) and could unlock Chinese FDI long restricted under India's press-note-3 screening regime, but would also complicate India's Quad-aligned strategic positioning.",
+    "source": "Geopolitical-risk consultancy framework (Eurasia Group-style bilateral rivalry analysis, named pattern; specific India-China 2026 framework not independently re-verified live this session)",
+    "active": true
+  },
+  {
+    "slug": "critical_minerals_and_rare_earths_chokepoint",
+    "name": "Critical Minerals and Rare Earths Chokepoint",
+    "category": "economic",
+    "pole_a": {
+      "label": "Chinese Export Weaponization",
+      "description": "China tightens or weaponizes export controls on rare earths, gallium, germanium, and battery-grade minerals (building on restrictions already imposed in 2023-2025), choking global EV, defense, and electronics supply chains that remain heavily China-dependent."
+    },
+    "pole_b": {
+      "label": "Rapid Supply-Chain Diversification Success",
+      "description": "Allied nations (US, EU, India, Australia, Japan) succeed in rapidly building alternative critical-minerals supply chains, structurally breaking China's dominant market position faster than analysts currently project."
+    },
+    "probability_note": "China's current ~60-90% processing dominance across key minerals (per IEA assessments) makes a near-term structural break in either direction low-probability, since both extreme weaponization (which also hurts Chinese miners' revenue) and rapid diversification (which requires years of capital investment) face real constraints.",
+    "india_impact_if_pole_a": "A full weaponization would disrupt India's EV, electronics, defense, and renewable-energy manufacturing ambitions under 'Make in India' and PLI schemes, all currently reliant on Chinese-processed critical minerals.",
+    "india_impact_if_pole_b": "Rapid diversification would benefit India's own critical-minerals strategy (lithium exploration in J&K, rare-earth refining ambitions) and position Indian manufacturing to capture market share shifting away from China.",
+    "source": "WEF Global Risks Report 2025 (concentration of strategic resources, risen to #12 in 2-year risk ranking per search summary) — https://www.weforum.org/publications/global-risks-report-2025/in-full/; IEA Critical Minerals reports (named, not independently re-verified live this session)",
+    "active": true
+  },
+  {
+    "slug": "us_political_institutional_crisis",
+    "name": "US Political Institutional Crisis",
+    "category": "geopolitical",
+    "pole_a": {
+      "label": "Authoritarian Consolidation",
+      "description": "Executive power concentrates further, institutional checks (courts, Fed independence, civil service) erode meaningfully — Eurasia Group's #1-ranked risk for 2026, 'US political revolution.'"
+    },
+    "pole_b": {
+      "label": "Governance Paralysis / Fragmentation",
+      "description": "Instead of consolidation, the US experiences deepening federal-state conflict, chronic shutdown/debt-ceiling brinkmanship, and institutional gridlock that prevents coherent policy action in either direction."
+    },
+    "probability_note": "A decisive move to either full consolidation or full paralysis within a single year is low-probability given the US system's built-in inertia and checks, but Eurasia Group's decision to rank this as the single top global risk for 2026 reflects genuinely elevated tail risk versus historical baseline.",
+    "india_impact_if_pole_a": "Consolidated, unpredictable US executive power increases tariff and trade-policy volatility risk for India (as seen in the 2025 50% tariff escalation on Indian goods), complicating India's export planning and bilateral trade-deal negotiations.",
+    "india_impact_if_pole_b": "US governance paralysis would stall trade-agreement progress and defense-cooperation initiatives (e.g., technology-transfer deals under the India-US tech partnership), leaving India's diversification-from-China strategy with a less reliable US anchor.",
+    "source": "Eurasia Group, Top Risks 2026 ('US political revolution', Risk #1) — https://www.eurasiagroup.net/issues/top-risks-2026",
+    "active": true
+  },
+  {
+    "slug": "geoeconomic_fragmentation",
+    "name": "Geoeconomic Fragmentation",
+    "category": "economic",
+    "pole_a": {
+      "label": "Full Bloc Bifurcation",
+      "description": "The global economy splits decisively into US-aligned and China-aligned trade/technology/payments blocs, with most countries forced to choose sides — the deepening-fragmentation scenario the IMF explicitly flags as a downside risk for India."
+    },
+    "pole_b": {
+      "label": "Reglobalization / Multilateral Revival",
+      "description": "Contrary to the fragmentation trend, a new round of multilateral trade liberalization (WTO reform, new mega-regional FTAs) reverses recent protectionist momentum and restores pre-2018 trade openness."
+    },
+    "probability_note": "Current trajectory (tariff escalation, friend-shoring, export controls) makes continued gradual fragmentation more likely than either a full bloc split or a liberalization reversal in the near term, keeping both named tails low-probability even as the IMF treats fragmentation risk as material and rising.",
+    "india_impact_if_pole_a": "Full bifurcation would force India into difficult strategic-autonomy trade-offs between US and Chinese-aligned trading blocs, potentially losing access to both while straining India's 'multi-alignment' foreign-economic-policy model.",
+    "india_impact_if_pole_b": "A multilateral revival would benefit India's trade-agreement pipeline (EU FTA, UK FTA already concluded in 2025) and export diversification strategy, reducing reliance on any single large trading partner.",
+    "source": "IMF, 2025 Article IV Consultation with India (geoeconomic fragmentation listed as a downside risk; US tariff impact estimated at -0.4pp/-0.3pp growth) — https://www.imf.org/en/publications/cr/issues/2025/11/25/india-2025-article-iv-consultation-press-release-staff-report-and-statement-by-the-572056",
+    "active": true
+  },
+  {
+    "slug": "russia_nato_hybrid_escalation",
+    "name": "Russia-NATO Hybrid Escalation",
+    "category": "geopolitical",
+    "pole_a": {
+      "label": "Direct NATO-Russia Confrontation",
+      "description": "Hybrid warfare (sabotage, cyberattacks, gray-zone incidents) escalates into direct military confrontation between Russia and a NATO member state — Eurasia Group's 2026 'Russia's second front' risk."
+    },
+    "pole_b": {
+      "label": "Grand-Bargain Settlement and Reintegration",
+      "description": "The Ukraine war ends via a comprehensive settlement, sanctions are substantially lifted, and Russia reintegrates into global energy and financial markets faster than currently anticipated."
+    },
+    "probability_note": "Direct NATO-Russia war remains low-probability given mutual deterrence incentives and nuclear risk, while a comprehensive grand-bargain settlement is similarly low-probability given entrenched negotiating positions, making both named tails genuine low-probability/high-impact outcomes.",
+    "india_impact_if_pole_a": "Direct NATO-Russia conflict would disrupt India's discounted Russian crude-oil imports (a major post-2022 source of savings) and complicate India's long-standing defense-equipment relationship with Russia amid intensified Western sanctions pressure.",
+    "india_impact_if_pole_b": "A settlement and Russian reintegration would normalize India's energy and defense trade with Russia, remove secondary-sanctions risk for Indian firms, and could ease global energy prices broadly.",
+    "source": "Eurasia Group, Top Risks 2026 ('Russia's second front', Risk #5) — https://www.eurasiagroup.net/issues/top-risks-2026",
+    "active": true
+  },
+  {
+    "slug": "sovereign_debt_and_em_contagion_crisis",
+    "name": "Sovereign Debt and EM Contagion Crisis",
+    "category": "economic",
+    "pole_a": {
+      "label": "Cascading EM Sovereign Defaults",
+      "description": "A cluster of highly-indebted emerging markets defaults in quick succession, triggering contagious risk-off capital flight across the broader EM asset class, including India."
+    },
+    "pole_b": {
+      "label": "Coordinated Global Debt-Relief Success",
+      "description": "A G20/IMF-coordinated sovereign debt-restructuring framework succeeds at scale, restoring distressed EMs' market access and defusing debt-overhang risk well ahead of current expectations."
+    },
+    "probability_note": "India's own fiscal and external position is relatively resilient (IMF's 2025 Article IV assessed sovereign-stress risk as moderate), making India-specific default risk low, but systemic EM contagion from elsewhere remains a real low-probability tail given elevated global debt levels.",
+    "india_impact_if_pole_a": "Even though India's own debt metrics are comparatively sound, an EM contagion wave would trigger indiscriminate FPI outflows from Indian equity and debt markets and rupee depreciation as global investors de-risk from the entire EM asset class.",
+    "india_impact_if_pole_b": "A successful coordinated debt-relief framework would stabilize global EM risk sentiment, lower India's own external borrowing costs, and could position India (as a G20 host nation in recent years) as a credibility broker in future multilateral debt architecture.",
+    "source": "IMF Article IV India 2025 (sovereign stress risk assessed as moderate) and BIS/IMF sovereign-debt-architecture work (named framework; full G20 Common Framework not independently re-verified live this session) — https://www.imf.org/en/publications/cr/issues/2025/11/25/india-2025-article-iv-consultation-press-release-staff-report-and-statement-by-the-572056",
+    "active": true
+  },
+  {
+    "slug": "space_and_satellite_warfare",
+    "name": "Space and Satellite Warfare",
+    "category": "technological",
+    "pole_a": {
+      "label": "Orbital Conflict / Kessler Debris Cascade",
+      "description": "Anti-satellite weapons testing or conflict triggers a debris cascade (Kessler syndrome) that renders key orbital bands unusable, disabling GPS/GNSS, communications, and earth-observation infrastructure globally."
+    },
+    "pole_b": {
+      "label": "Rapid Commercial Space Resilience",
+      "description": "Mega-constellations (Starlink-style) and plunging launch costs make space infrastructure so redundant and cheap that denial/attack strategies become largely futile, fundamentally changing orbital-risk calculus faster than expected."
+    },
+    "probability_note": "A true debris cascade remains low-probability given current orbital traffic-management efforts, while full resilience-driven futility of ASAT strategy is also not yet realized, keeping both named tails genuine but low-probability outcomes of the current rapid militarization and commercialization of space.",
+    "india_impact_if_pole_a": "An orbital debris cascade would disable GPS-dependent systems across Indian agriculture, logistics, defense, and finance (UPI timestamp/location-dependent services), while also threatening India's own growing satellite constellation investments (ISRO, NavIC, private new-space firms).",
+    "india_impact_if_pole_b": "Rapid commercial space resilience would benefit India's fast-growing private space sector (post-2020 liberalization) and reduce India's reliance on foreign satellite constellations, but could also erode the strategic value of India's indigenous NavIC positioning system.",
+    "source": "Chatham House and RAND space-security literature (named framework; specific 2026 report not independently re-verified live this session); WEF Global Risks Report emerging-risks category on space-related disruption",
+    "active": true
+  },
+  {
+    "slug": "global_disinformation_and_societal_polarization",
+    "name": "Global Disinformation and Societal Polarization",
+    "category": "social",
+    "pole_a": {
+      "label": "AI-Driven Disinformation Floods Democracies",
+      "description": "Generative-AI-enabled disinformation and deepfakes overwhelm democratic information ecosystems at scale — WEF's #1-ranked global risk on a two-year horizon — eroding electoral integrity and institutional trust across multiple major democracies simultaneously."
+    },
+    "pole_b": {
+      "label": "Synchronized Global Social Unrest",
+      "description": "Inequality and cost-of-living pressures trigger near-simultaneous mass protest movements across multiple major economies (echoing 2019's global protest wave but larger), straining governance capacity in parallel rather than through information manipulation."
+    },
+    "probability_note": "Both scenarios describe correlated, multi-country simultaneity rather than isolated national events, which is what makes them low-probability as truly global, synchronized phenomena even though disinformation and inequality-driven unrest individually occur regularly somewhere in the world.",
+    "india_impact_if_pole_a": "As the world's largest democracy with over 900 million voters and a huge WhatsApp/social-media user base, India is acutely exposed to AI-driven disinformation around elections, communal tensions, and financial-market rumor-driven volatility.",
+    "india_impact_if_pole_b": "Synchronized global unrest would coincide with India's own inequality and youth-unemployment pressures, raising domestic social-stability risk while also disrupting India's export markets and FDI sentiment if major trading-partner economies are simultaneously destabilized.",
+    "source": "WEF Global Risks Report 2025 (misinformation and disinformation, #1 two-year risk; societal polarization and inequality among top 10-year risks) — https://www.weforum.org/publications/global-risks-report-2025/in-full/",
+    "active": true
+  }
+]

@@ -27,8 +27,10 @@ export class TelegramPublisher {
    * @param {string} params.isoDate
    * @param {string} params.dashboardUrl
    * @param {string} [params.audioPath] — Path to MP3 file
+   * @param {object} [params.megaTrendPick] — MegaTrendCurator's result ({ trend, bridgeSentence })
+   * @param {object} [params.scenarioPick] — ScenarioArchitect's result ({ skipped, variableA, variableB, matrix }); only non-skipped on Mondays
    */
-  async publish({ verdictLine, macroDataObj, dateStr, isoDate, dashboardUrl, audioPath }) {
+  async publish({ verdictLine, macroDataObj, dateStr, isoDate, dashboardUrl, audioPath, megaTrendPick, scenarioPick }) {
     const start = Date.now();
     const token = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -73,7 +75,16 @@ export class TelegramPublisher {
 
     // ── Step 2: Send image to Telegram ───────────────────────────────
     console.log('[TelegramPublisher] Sending image to Telegram...');
-    const caption = `📊 <b>MacroIntelligence — ${dateStr}</b>\n\n${verdictLine}\n\n<a href="${dashboardUrl || 'https://yashrajerande.github.io/MacroIntelligence/'}">📱 Open Full Dashboard</a>`;
+    // Reflect the two new departments in the caption text — relaying
+    // content MegaTrendCurator/ScenarioArchitect already wrote, not a
+    // new LLM call, so this adds no extra cost.
+    const megaTrendLine = megaTrendPick?.trend
+      ? `\n\n🌍 <b>Mega Trend:</b> ${megaTrendPick.trend.name}`
+      : '';
+    const scenarioLine = (scenarioPick && !scenarioPick.skipped && scenarioPick.matrix)
+      ? `\n🎯 <b>Scenario Spotlight:</b> ${scenarioPick.variableA.name} × ${scenarioPick.variableB.name}`
+      : '';
+    const caption = `📊 <b>MacroIntelligence — ${dateStr}</b>\n\n${verdictLine}${megaTrendLine}${scenarioLine}\n\n<a href="${dashboardUrl || 'https://yashrajerande.github.io/MacroIntelligence/'}">📱 Open Full Dashboard</a>`;
 
     await sendPhoto(token, chatId, imageBuffer, caption);
 

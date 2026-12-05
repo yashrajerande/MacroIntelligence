@@ -31,6 +31,15 @@ export async function gitPublish(filePath, indexPath, commitMessage, ghPat, repo
     `git add -f ${outputDir}/ops-cockpit.html || echo "[Git] ops-cockpit.html not found, skipping"`,
     `git add -f ${outputDir}/archive.html || echo "[Git] archive.html not found, skipping"`,
     `git add -f ${outputDir}/daily-broadcast.mp3 || echo "[Git] daily-broadcast.mp3 not found, skipping"`,
+    `git add -f ${outputDir}/megatrends/index.html || echo "[Git] megatrends/index.html not found, skipping"`,
+    `git add -f ${outputDir}/megatrends-history.json || echo "[Git] megatrends-history.json not found, skipping"`,
+    `git add -f ${outputDir}/scenarios/index.html || echo "[Git] scenarios/index.html not found, skipping"`,
+    `git add -f ${outputDir}/scenarios-history.json || echo "[Git] scenarios-history.json not found, skipping"`,
+    // Repo-root tab shell (two levels up from output/) — the daily
+    // pipeline is now a second writer alongside ConglomeratesTracker's
+    // monthly one; both call the same src/utils/root-shell.js so neither
+    // can commit a stale/divergent copy. See that file's header comment.
+    `git add -f ${outputDir}/../../index.html || echo "[Git] root index.html not found, skipping"`,
     `git commit -m "${commitMessage}"`,
     // No `|| true` here — a swallowed rebase failure (conflict, mid-rebase
     // state) used to fall straight through to the unconditional push

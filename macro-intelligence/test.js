@@ -2086,6 +2086,267 @@ describe('Root Tab Shell — single source of truth');
   assert(!/function buildRootIndex\(cycleLabel/.test(congOrchSrc), `The old inlined buildRootIndex(cycleLabel, isoMonth) must be gone, not left dead alongside the import`);
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// MEGA TRENDS & SCENARIOS/STRESS TESTING (founder's work order, 05 DEC
+// 2026): two new departments, each one deep-persona agent (not a roster
+// of per-SME agents — matches ExecutiveSummaryWriter's existing "one
+// agent, multiple internalized voices" pattern), each with a pure-code
+// (zero-LLM-cost) daily/weekly selector over a real, sourced seed bank,
+// and exactly one cheap Haiku call for the synthesis that genuinely
+// needs it. Near-zero marginal cost: no new secret, reuses the existing
+// ANTHROPIC_API_KEY and budget ledger.
+// ═══════════════════════════════════════════════════════════════════
+describe('Mega Trends — seed bank integrity');
+{
+  const megaTrendsSeed = JSON.parse(readFileSync(join(__dirname, 'src', 'data', 'mega-trends.json'), 'utf8'));
+  assert(megaTrendsSeed.length >= 40, `Mega Trends seed bank must have 40+ real, sourced trends, got ${megaTrendsSeed.length}`);
+
+  const VALID_TREND_CATEGORIES = new Set(['consumer', 'technology', 'policy', 'climate', 'other']);
+  const slugSeen = new Set();
+  for (const t of megaTrendsSeed) {
+    for (const field of ['slug', 'name', 'category', 'description', 'why_it_matters_now', 'source', 'india_relevance']) {
+      assert(t[field] !== undefined && t[field] !== null && t[field] !== '', `Mega Trend "${t.name || t.slug}" missing required field: ${field}`);
+    }
+    assert(VALID_TREND_CATEGORIES.has(t.category), `Mega Trend "${t.name}" has invalid category: ${t.category}`);
+    assert(typeof t.active === 'boolean', `Mega Trend "${t.name}" must have an explicit active boolean`);
+    assert(!slugSeen.has(t.slug), `Mega Trend slug must be unique, duplicate: ${t.slug}`);
+    slugSeen.add(t.slug);
+    // Every entry must trace to a real source, not a fabricated one —
+    // the Charter's "never fabricate data" applies here too. This can't
+    // verify a source is TRUE, but it can catch an empty/placeholder one.
+    assert(t.source.length > 10, `Mega Trend "${t.name}" source looks like a placeholder: "${t.source}"`);
+  }
+
+  // Real breadth across categories — the research brief explicitly
+  // warned against over-indexing on AI/tech hype at the expense of
+  // consumer/policy/climate representation.
+  const catCounts = {};
+  for (const t of megaTrendsSeed) catCounts[t.category] = (catCounts[t.category] || 0) + 1;
+  for (const cat of VALID_TREND_CATEGORIES) {
+    assert((catCounts[cat] || 0) >= 2, `Category "${cat}" must have real representation (2+), got ${catCounts[cat] || 0} — a lopsided bank defeats the point of a multi-category tracker`);
+  }
+}
+
+describe('Scenario Variables — seed bank integrity');
+{
+  const scenarioSeed = JSON.parse(readFileSync(join(__dirname, 'src', 'data', 'scenario-variables.json'), 'utf8'));
+  assert(scenarioSeed.length >= 15, `Scenario Variables seed bank must have a genuinely comprehensive set (15+), got ${scenarioSeed.length}`);
+
+  const VALID_SCENARIO_CATEGORIES = new Set(['geopolitical', 'economic', 'technological', 'climate', 'social']);
+  const svSlugSeen = new Set();
+  for (const v of scenarioSeed) {
+    for (const field of ['slug', 'name', 'category', 'probability_note', 'india_impact_if_pole_a', 'india_impact_if_pole_b', 'source']) {
+      assert(v[field] !== undefined && v[field] !== null && v[field] !== '', `Scenario Variable "${v.name || v.slug}" missing required field: ${field}`);
+    }
+    assert(VALID_SCENARIO_CATEGORIES.has(v.category), `Scenario Variable "${v.name}" has invalid category: ${v.category}`);
+    assert(!svSlugSeen.has(v.slug), `Scenario Variable slug must be unique, duplicate: ${v.slug}`);
+    svSlugSeen.add(v.slug);
+    // Poles must be genuinely two distinct, real outcomes — not a
+    // "good version, bad version" restatement of the same thing.
+    for (const pole of ['pole_a', 'pole_b']) {
+      assert(v[pole]?.label && v[pole]?.description, `Scenario Variable "${v.name}" ${pole} must have both a label and a description`);
+    }
+    assert(v.pole_a.label !== v.pole_b.label, `Scenario Variable "${v.name}" poles must be distinct outcomes, not duplicated labels`);
+  }
+}
+
+describe('Mega Trend Selector — pure code, zero LLM cost');
+{
+  const { loadMegaTrends, loadMegaTrendHistory, recordMegaTrendPick, tokenize, scoreMegaTrends, pickTodaysMegaTrend } =
+    await import('./src/utils/megatrend-selector.js');
+
+  const trends = loadMegaTrends();
+  assert(trends.length >= 40 && trends.every(t => t.active !== false), `loadMegaTrends must return only active trends`);
+
+  assert(JSON.stringify(tokenize('The AI-Driven Power Demand Surge!')) === JSON.stringify(['driven', 'power', 'demand', 'surge']),
+    `tokenize must lowercase, strip punctuation, drop stopwords and short tokens`);
+  assert(tokenize(null).length === 0 && tokenize(undefined).length === 0, `tokenize must never throw on null/undefined`);
+
+  // Injectable history path — same convention as cost-ledger.js/
+  // alreadyPublished(), so this is fully testable without ever touching
+  // output/megatrends-history.json.
+  const histDir = mkdtempSync(join(tmpdir(), 'mi-megatrend-hist-'));
+  const histPath = join(histDir, 'megatrends-history.json');
+
+  assert(JSON.stringify(loadMegaTrendHistory(histPath)) === JSON.stringify({ entries: [] }), `Missing history file → empty entries, never throws`);
+
+  // Keyword relevance: a trend whose name/description overlaps today's
+  // context must outrank one that doesn't.
+  const mockTrends = [
+    { slug: 'china_pivot', name: "China's Economic Pivot", category: 'policy', description: 'China property downturn demographic decline', active: true },
+    { slug: 'quantum', name: 'Quantum Computing', category: 'technology', description: 'cryptography materials science optimization', active: true },
+  ];
+  const ranked = scoreMegaTrends(mockTrends, 'China property market deflation deepens, Beijing responds', { entries: [] });
+  assert(ranked[0].slug === 'china_pivot' && ranked[0].overlap > ranked[1].overlap,
+    `Keyword-relevant trend must outrank an unrelated one: ${JSON.stringify(ranked.map(r => ({ slug: r.slug, score: r.score, overlap: r.overlap })))}`);
+
+  // Recency lockout: recording today's pick must heavily penalize (not
+  // hard-exclude) it for the next `lockoutDays`, so the SAME trend
+  // doesn't repeat every single day even when it's the obvious top match.
+  recordMegaTrendPick('2026-12-01', 'china_pivot', 'Test bridge.', histPath);
+  const historyAfter = loadMegaTrendHistory(histPath);
+  const rankedAfterLockout = scoreMegaTrends(mockTrends, 'China property market deflation deepens, Beijing responds', historyAfter);
+  assert(rankedAfterLockout[0].slug !== 'china_pivot' || rankedAfterLockout.find(r => r.slug === 'china_pivot').score < 0,
+    `A trend featured yesterday must be penalized today, not freely repeat on the very next run`);
+
+  // Never-hard-excluded: if EVERY trend is in lockout, the selector must
+  // still return a pick (degraded, not refuse) rather than throwing.
+  const soleTrend = [{ slug: 'only_one', name: 'Only Trend', category: 'other', description: 'x', active: true }];
+  recordMegaTrendPick('2026-12-01', 'only_one', '', histPath);
+  const pickStillWorks = pickTodaysMegaTrend(soleTrend, 'irrelevant context entirely', loadMegaTrendHistory(histPath));
+  assert(pickStillWorks.slug === 'only_one', `Lockout must degrade gracefully, never leave zero candidates when only one trend exists`);
+
+  let threwOnEmpty = false;
+  try { pickTodaysMegaTrend([], 'x', { entries: [] }); } catch { threwOnEmpty = true; }
+  assert(threwOnEmpty, `pickTodaysMegaTrend([]) must throw — a config error (no active trends), not a silent null pick`);
+
+  // Backfill-order safety: recordMegaTrendPick must sort chronologically
+  // on write (same discipline as hook-writer.js/risk-tracker.js — Best
+  // Practice #27).
+  const histDir2 = mkdtempSync(join(tmpdir(), 'mi-megatrend-hist2-'));
+  const histPath2 = join(histDir2, 'h.json');
+  recordMegaTrendPick('2026-12-05', 'b', '', histPath2);
+  recordMegaTrendPick('2026-12-03', 'a', '', histPath2); // backfill older AFTER a newer entry exists
+  const dates = loadMegaTrendHistory(histPath2).entries.map(e => e.date);
+  assert(JSON.stringify(dates) === JSON.stringify(['2026-12-03', '2026-12-05']), `History must stay chronologically sorted regardless of write order, got ${JSON.stringify(dates)}`);
+}
+
+describe('Scenario Variable Selector — pure code, zero LLM cost');
+{
+  const { loadScenarioVariables, loadScenarioHistory, recordScenarioPick, scoreScenarioVariables, pickWeeksVariablePair, isMonday } =
+    await import('./src/utils/scenario-selector.js');
+
+  const variables = loadScenarioVariables();
+  assert(variables.length >= 15 && variables.every(v => v.active !== false), `loadScenarioVariables must return only active variables`);
+
+  // isMonday: UTC-anchored (the exact timezone-safety pattern vintage.js
+  // needed fixing) — must give the same answer regardless of host TZ.
+  assert(isMonday('2026-12-07') === true, `2026-12-07 is a Monday`); // confirmed UTC weekday
+  assert(isMonday('2026-12-08') === false, `2026-12-08 is a Tuesday, not Monday`);
+  assert(isMonday('2026-12-06') === false, `2026-12-06 is a Sunday, not Monday`);
+
+  const histDir = mkdtempSync(join(tmpdir(), 'mi-scenario-hist-'));
+  const histPath = join(histDir, 'scenarios-history.json');
+  assert(JSON.stringify(loadScenarioHistory(histPath)) === JSON.stringify({ entries: [] }), `Missing history file → empty entries, never throws`);
+
+  const mockVars = [
+    { slug: 'china', name: 'China Trajectory', category: 'geopolitical', pole_a: { label: 'China strong' }, pole_b: { label: 'China weak' }, active: true },
+    { slug: 'climate', name: 'Climate Transition', category: 'climate', pole_a: { label: 'World green' }, pole_b: { label: 'World black' }, active: true },
+    { slug: 'quantum', name: 'Quantum Computing', category: 'technological', pole_a: { label: 'Breakthrough' }, pole_b: { label: 'Plateau' }, active: true },
+  ];
+  const [a, b] = pickWeeksVariablePair(mockVars, 'China export dumping steel solar hard landing', { entries: [] });
+  assert(a.slug === 'china' && a.score > b.score, `The keyword-relevant variable must be picked first: ${JSON.stringify({ a: a.slug, b: b.slug })}`);
+  assert(a.slug !== b.slug, `The two picked variables must be distinct`);
+
+  let threwOnOne = false;
+  try { pickWeeksVariablePair([mockVars[0]], 'x', { entries: [] }); } catch { threwOnOne = true; }
+  assert(threwOnOne, `pickWeeksVariablePair must throw with fewer than 2 active variables, not silently return a partial pair`);
+
+  // Recency lockout covers BOTH slugs from a recorded week's pick.
+  recordScenarioPick('2026-11-30', 'china', 'climate', 'China strong + World green', histPath);
+  const afterPick = loadScenarioHistory(histPath);
+  const rankedAfter = scoreScenarioVariables(mockVars, 'China export dumping steel solar hard landing', afterPick);
+  assert(rankedAfter.find(v => v.slug === 'china').score < 0 && rankedAfter.find(v => v.slug === 'climate').score < 0,
+    `Both variables from last week's pick must be penalized this week, not just the primary match`);
+
+  // Backfill-order safety, same discipline as the Mega Trend history.
+  const histDir2 = mkdtempSync(join(tmpdir(), 'mi-scenario-hist2-'));
+  const histPath2 = join(histDir2, 'h.json');
+  recordScenarioPick('2026-12-07', 'x', 'y', '', histPath2);
+  recordScenarioPick('2026-11-30', 'p', 'q', '', histPath2); // backfill older week after a newer one exists
+  const weekDates = loadScenarioHistory(histPath2).entries.map(e => e.date);
+  assert(JSON.stringify(weekDates) === JSON.stringify(['2026-11-30', '2026-12-07']), `Weekly history must stay chronologically sorted regardless of write order`);
+}
+
+describe('Mega Trends & Scenarios — rendering, wiring, and banned-names scrub');
+{
+  const { renderMegaTrendsHTML } = await import('./agents/MegaTrends/render.js');
+  const { loadMegaTrends } = await import('./src/utils/megatrend-selector.js');
+  const sampleTrends = loadMegaTrends().slice(0, 5);
+
+  const htmlWithPick = renderMegaTrendsHTML({ allTrends: sampleTrends, todaysPick: { trend: sampleTrends[0], bridgeSentence: 'Bridge test.' }, dateStr: '05 DEC 2026' });
+  assert(htmlWithPick.startsWith('<!DOCTYPE html>'), `Mega Trends page must be a full HTML document`);
+  assert(htmlWithPick.includes(sampleTrends[0].name) && htmlWithPick.includes('Bridge test.'), `Hero section must show today's pick and bridge sentence`);
+  assert(htmlWithPick.includes('filter-btn') && htmlWithPick.includes('data-category='), `Must include client-side category filtering — "play around" per the work order`);
+  const htmlEscName = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  for (const t of sampleTrends) assert(htmlWithPick.includes(htmlEscName(t.name)), `Full trend list must include "${t.name}", not just the hero`);
+
+  const htmlNoPick = renderMegaTrendsHTML({ allTrends: sampleTrends, todaysPick: null, dateStr: '05 DEC 2026' });
+  assert(!htmlNoPick.includes('Bridge test.'), `No pick → no crash, no leftover hero content`);
+
+  const { renderScenariosHTML } = await import('./agents/ScenariosStressTesting/render.js');
+  const { loadScenarioVariables } = await import('./src/utils/scenario-selector.js');
+  const [va, vb] = loadScenarioVariables();
+  const mockMatrix = {
+    quadrants: [
+      { pole_a: va.pole_a.label, pole_b: vb.pole_a.label, narrative: 'N1' },
+      { pole_a: va.pole_a.label, pole_b: vb.pole_b.label, narrative: 'N2' },
+      { pole_a: va.pole_b.label, pole_b: vb.pole_a.label, narrative: 'N3' },
+      { pole_a: va.pole_b.label, pole_b: vb.pole_b.label, narrative: 'N4' },
+    ],
+    most_relevant_quadrant_index: 2,
+    rationale: 'Test rationale.',
+  };
+  const scenarioHtml = renderScenariosHTML({ variableA: va, variableB: vb, matrix: mockMatrix, dateStr: '07 DEC 2026' });
+  assert(scenarioHtml.startsWith('<!DOCTYPE html>'), `Scenarios page must be a full HTML document`);
+  assert(scenarioHtml.includes('N1') && scenarioHtml.includes('N2') && scenarioHtml.includes('N3') && scenarioHtml.includes('N4'),
+    `All four quadrant narratives must render — "play around" means all four are there to tap through, not just the spotlight`);
+  assert((scenarioHtml.match(/class="quad(?: relevant)?"/g) || []).length === 4, `Exactly 4 quadrant tiles must render`);
+  assert(scenarioHtml.includes('relevant') && scenarioHtml.includes('spotlight'), `The most-relevant quadrant must be visually distinguished`);
+  assert(scenarioHtml.includes('Test rationale.'), `Rationale must be shown, not silently dropped`);
+
+  const scenarioHtmlEmpty = renderScenariosHTML({ variableA: null, variableB: null, matrix: null, dateStr: '07 DEC 2026' });
+  assert(scenarioHtmlEmpty.startsWith('<!DOCTYPE html>') && !scenarioHtmlEmpty.includes('undefined'), `No matrix yet (pre-first-Monday) must degrade to a clean placeholder, never crash or print "undefined"`);
+
+  // Org files exist (Charter: the org chart is law)
+  for (const [dept, file] of [['MegaTrends', 'Persona.md'], ['MegaTrends', 'curate.js'], ['MegaTrends', 'render.js'],
+    ['ScenariosStressTesting', 'Persona.md'], ['ScenariosStressTesting', 'architect.js'], ['ScenariosStressTesting', 'render.js']]) {
+    assert(existsSync(join(__dirname, 'agents', dept, file)), `${dept}/${file} must exist`);
+  }
+  const megaTrendPersona = readFileSync(join(__dirname, 'agents', 'MegaTrends', 'Persona.md'), 'utf8');
+  assert(megaTrendPersona.includes('never say "Mishra," "Munger," "the Economist," or "the FT"'), `MegaTrendCurator persona must carry the banned-names rule`);
+  const scenarioPersona = readFileSync(join(__dirname, 'agents', 'ScenariosStressTesting', 'Persona.md'), 'utf8');
+  assert(/never say "Mishra," "Munger," "the Economist," or "the FT/.test(scenarioPersona), `ScenarioArchitect persona must carry the banned-names rule`);
+
+  // Belt-and-suspenders scrub: these standalone pages sit outside the
+  // main dashboard's centralized scrubReaderSurfaces() pass, so each
+  // agent must scrub its own LLM output rather than relying on prompt
+  // discipline alone (same reasoning as every other reader-facing surface).
+  const curateSrc = readFileSync(join(__dirname, 'agents', 'MegaTrends', 'curate.js'), 'utf8');
+  assert(curateSrc.includes("import { scrubBannedNames }") && /scrubBannedNames\(response\.content/.test(curateSrc),
+    `MegaTrendCurator must scrub its own bridge sentence, not rely on the main dashboard's centralized scrub`);
+  const architectSrc = readFileSync(join(__dirname, 'agents', 'ScenariosStressTesting', 'architect.js'), 'utf8');
+  assert(architectSrc.includes("import { scrubBannedNames }") && architectSrc.includes('scrubBannedNames(q.narrative)'),
+    `ScenarioArchitect must scrub every quadrant narrative, not rely on the main dashboard's centralized scrub`);
+
+  // Orchestrator wiring: non-blocking, correct call signatures, root
+  // shell kept current, Telegram caption reflects both departments.
+  const orchSrc = readFileSync(join(__dirname, 'agents', 'CEO', 'orchestrate.js'), 'utf8');
+  assert(orchSrc.includes('new MegaTrendCurator().curate(') && orchSrc.includes('new ScenarioArchitect().architect('),
+    `Orchestrator must call both new agents`);
+  assert(/try\s*\{\s*\n\s*megaTrendResult = await new MegaTrendCurator/.test(orchSrc), `MegaTrendCurator call must be wrapped non-blocking`);
+  assert(/try\s*\{\s*\n\s*scenarioResult = await new ScenarioArchitect/.test(orchSrc), `ScenarioArchitect call must be wrapped non-blocking`);
+  assert(orchSrc.includes('buildRootIndex({ tabs: ROOT_TABS })'), `Orchestrator must keep the root tab shell current with the full tab list every run`);
+  assert(orchSrc.includes('megaTrendPick: megaTrendResult') && orchSrc.includes('scenarioPick: scenarioResult'),
+    `Orchestrator must pass both new agents' results through to TelegramPublisher`);
+
+  const { ROOT_TABS } = await import('./src/utils/root-shell.js');
+  assert(ROOT_TABS.some(t => t.query === 'megatrends') && ROOT_TABS.some(t => t.query === 'scenarios'),
+    `ROOT_TABS must include both new department tabs now that their pages exist`);
+  assert(ROOT_TABS.length === 4, `Expected exactly 4 live tabs (Daily Macro, Conglomerates, Mega Trends, Scenarios), got ${ROOT_TABS.length}`);
+
+  const telegramSrc = readFileSync(join(__dirname, 'agents', 'Infrastructure', 'TelegramPublisher', 'publish.js'), 'utf8');
+  assert(telegramSrc.includes('megaTrendPick') && telegramSrc.includes('scenarioPick') && telegramSrc.includes('Mega Trend:') && telegramSrc.includes('Scenario Spotlight:'),
+    `Telegram caption must reflect today's Mega Trend and (when published) the Scenario Spotlight`);
+  assert(/scenarioPick && !scenarioPick\.skipped && scenarioPick\.matrix/.test(telegramSrc),
+    `Scenario line must only appear when the architect actually produced a matrix this run (Mondays), not stale/skipped runs`);
+
+  const gitOpsSrc = readFileSync(join(__dirname, 'agents', 'Infrastructure', 'GitPublisher', 'skills', 'git-ops.js'), 'utf8');
+  for (const f of ['megatrends/index.html', 'megatrends-history.json', 'scenarios/index.html', 'scenarios-history.json']) {
+    assert(gitOpsSrc.includes(f), `GitPublisher must commit ${f} so it survives between runs`);
+  }
+}
+
 console.log(`\n═══════════════════════════════════════════════════════════`);
 console.log(`  Test Results: ${pass} passed, ${fail} failed`);
 console.log(`═══════════════════════════════════════════════════════════\n`);

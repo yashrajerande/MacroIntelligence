@@ -29,6 +29,7 @@ import { checkBudget, recordRunCost, LEDGER_PATH } from '../../src/utils/cost-le
 import { meter } from '../../src/utils/usage-meter.js';
 import { journalPathFor } from '../../src/utils/persist-cost-ledger.js';
 import { sendFailureAlert, currentRunUrl } from '../../src/utils/resilience.js';
+import { buildRootIndex as buildSharedRootIndex, ROOT_TABS } from '../../src/utils/root-shell.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEPT_OUT = join(__dirname, '..', '..', 'output', 'conglomerates');
@@ -83,64 +84,10 @@ function saveState(state) {
   writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
 }
 
-function buildRootIndex(cycleLabel, isoMonth) {
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MacroIntelligence</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap');
-:root{--ink:#0a0a14;--paper:#fafaf7;--muted:#6b6b78;--accent:#1a00cc;--rule:#e6e6e0;}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Mono',ui-monospace,monospace;height:100vh;display:flex;flex-direction:column;}
-/* flex-wrap + nowrap tabs: the header had no wrap rule, so on a phone the
-   nav was squeezed and "Conglomerates" was pushed off the right edge of
-   the screen — the tab existed but was invisible. Keep in sync with the
-   committed root index.html (this generator overwrites it every cycle). */
-header{padding:12px 16px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;flex-shrink:0;min-width:0;}
-header h1{font-family:'Syne',ui-sans-serif,system-ui;font-weight:700;font-size:18px;letter-spacing:-0.01em;margin:0;color:var(--accent);white-space:nowrap;}
-nav{display:flex;gap:18px;font-family:'Syne',ui-sans-serif,system-ui;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;}
-nav a{color:var(--muted);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;}
-nav a.active{color:var(--accent);border-bottom-color:var(--accent);}
-nav a:hover{color:var(--ink);}
-.frame-wrap{flex:1;overflow:hidden;}
-iframe{border:0;width:100%;height:100%;display:block;}
-.cycle-tag{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap;}
-@media (max-width:640px){ .cycle-tag{display:none;} header{padding:10px 12px;} }
-</style>
-</head>
-<body>
-<header>
-  <h1>MacroIntelligence</h1>
-  <nav>
-    <a id="tab-macro" class="active" data-src="macro-intelligence/output/index.html">Daily Macro</a>
-    <a id="tab-cong"  data-src="macro-intelligence/output/conglomerates/index.html">Conglomerates</a>
-  </nav>
-  <span class="cycle-tag">Conglomerates cycle: ${cycleLabel}</span>
-</header>
-<div class="frame-wrap"><iframe id="frame" src="macro-intelligence/output/index.html"></iframe></div>
-<script>
-const tabs = document.querySelectorAll('nav a');
-const frame = document.getElementById('frame');
-const initial = new URL(location.href).searchParams.get('tab');
-if (initial === 'conglomerates') {
-  tabs.forEach(x => x.classList.remove('active'));
-  document.getElementById('tab-cong').classList.add('active');
-  frame.src = 'macro-intelligence/output/conglomerates/index.html';
-}
-tabs.forEach(t => t.addEventListener('click', () => {
-  tabs.forEach(x => x.classList.remove('active'));
-  t.classList.add('active');
-  frame.src = t.dataset.src;
-  const which = t.id === 'tab-cong' ? 'conglomerates' : 'macro';
-  history.replaceState({}, '', '?tab=' + which);
-}));
-</script>
-</body>
-</html>`;
-}
+// buildRootIndex used to be inlined here, the ONLY writer of the root
+// shell. Now shared via src/utils/root-shell.js — see that file's header
+// comment for why (daily/weekly departments need the same file current
+// too, and two independent copies of this template WILL drift).
 
 async function withRetry(fn, label) {
   try {
@@ -377,8 +324,8 @@ async function run() {
     });
     console.log(`[Publisher/HTML] ${rendered.archivePath} (${rendered.sizeBytes} bytes)`);
 
-    // Update root tab shell
-    writeFileSync(ROOT_INDEX, buildRootIndex(cycle.cycleLabel, cycle.isoMonth));
+    // Update root tab shell (shared util — see its header comment)
+    writeFileSync(ROOT_INDEX, buildSharedRootIndex({ tabs: ROOT_TABS, statusTag: `Conglomerates cycle: ${cycle.cycleLabel}` }));
     console.log(`[Publisher/HTML] Root tab shell updated: ${ROOT_INDEX}`);
 
     // Persist state for next cycle's delta

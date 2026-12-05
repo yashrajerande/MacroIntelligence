@@ -2026,6 +2026,66 @@ assert(!missingRead.narrative.includes('VIX'), `No VIX data means no risk-appeti
   await runTruncationTests({ describe, assert });
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// ROOT TAB SHELL — single source of truth for the repo-root index.html.
+// Previously inlined inside ConglomeratesTracker's monthly orchestrator
+// as its ONLY writer. Extracted to src/utils/root-shell.js so every
+// department with its own cadence (daily Mega Trends, weekly Scenarios,
+// monthly Conglomerates) writes the SAME bytes instead of each owning a
+// divergent copy — see that file's header comment.
+// ═══════════════════════════════════════════════════════════════════
+describe('Root Tab Shell — single source of truth');
+{
+  const { buildRootIndex, ROOT_TABS } = await import('./src/utils/root-shell.js');
+
+  assert(Array.isArray(ROOT_TABS) && ROOT_TABS.length >= 2, `ROOT_TABS must list at least the two existing tabs`);
+  for (const t of ROOT_TABS) {
+    assert(t.id && t.label && t.src && t.query, `Every tab needs id/label/src/query, got ${JSON.stringify(t)}`);
+  }
+
+  const html = buildRootIndex({ tabs: ROOT_TABS, statusTag: 'Conglomerates cycle: November 2026' });
+  assert(html.startsWith('<!DOCTYPE html>'), `Must be a full HTML document`);
+  assert(html.includes('id="tab-macro"') && html.includes('id="tab-cong"'), `Both existing tabs must render`);
+  assert(html.includes('class="active"'), `The first tab must be marked active by default`);
+  assert(html.includes('Conglomerates cycle: November 2026'), `Status tag must appear when provided`);
+  assert((html.match(/class="active"/g) || []).length === 1, `Exactly one tab must be active — never zero, never more than one`);
+
+  // No statusTag → no cycle-tag span at all (not an empty one)
+  const htmlNoTag = buildRootIndex({ tabs: ROOT_TABS });
+  assert(!htmlNoTag.includes('<span class="cycle-tag">'), `Omitting statusTag must omit the span entirely, not render it empty (the .cycle-tag CSS rule itself is expected to remain)`);
+
+  // Custom tab list: a 4-tab shell (the actual shape once Mega Trends and
+  // Scenarios ship) must render all four, each independently clickable,
+  // and the initial-tab query-param lookup must resolve generically —
+  // not via a hardcoded id check (the old inlined version only special-
+  // cased "conglomerates"; a 3rd/4th tab would have silently fallen
+  // through to the default on a direct link).
+  const fourTabs = [
+    { id: 'tab-macro', label: 'Daily Macro', src: 'a.html', query: 'macro' },
+    { id: 'tab-cong', label: 'Conglomerates', src: 'b.html', query: 'conglomerates' },
+    { id: 'tab-megatrends', label: 'Mega Trends', src: 'c.html', query: 'megatrends' },
+    { id: 'tab-scenarios', label: 'Scenarios', src: 'd.html', query: 'scenarios' },
+  ];
+  const html4 = buildRootIndex({ tabs: fourTabs });
+  for (const t of fourTabs) {
+    assert(html4.includes(`id="${t.id}"`) && html4.includes(`data-src="${t.src}"`) && html4.includes(`data-query="${t.query}"`),
+      `4-tab shell must render ${t.id} with its src and query`);
+  }
+  assert(/initial === 'megatrends'.*document\.getElementById\('tab-megatrends'\)|getElementById\('tab-megatrends'\)/.test(html4),
+    `Deep-link lookup for a 3rd/4th tab must resolve generically from the tab list, not be hardcoded to just "conglomerates"`);
+
+  let threwOnEmpty = false;
+  try { buildRootIndex({ tabs: [] }); } catch { threwOnEmpty = true; }
+  assert(threwOnEmpty, `buildRootIndex([]) must throw rather than silently render a shell with no tabs`);
+
+  // The refactor must be behavior-preserving: regenerating with the
+  // CURRENT 2-tab list must still satisfy ConglomeratesTracker's own
+  // integration test, which checks for id="tab-cong" in the live file.
+  const congOrchSrc = readFileSync(join(__dirname, 'agents', 'ConglomeratesTracker', 'orchestrate.js'), 'utf8');
+  assert(congOrchSrc.includes("from '../../src/utils/root-shell.js'"), `ConglomeratesTracker must use the shared root-shell util, not an inlined copy`);
+  assert(!/function buildRootIndex\(cycleLabel/.test(congOrchSrc), `The old inlined buildRootIndex(cycleLabel, isoMonth) must be gone, not left dead alongside the import`);
+}
+
 console.log(`\n═══════════════════════════════════════════════════════════`);
 console.log(`  Test Results: ${pass} passed, ${fail} failed`);
 console.log(`═══════════════════════════════════════════════════════════\n`);

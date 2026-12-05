@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mega Trends — MacroIntelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap');
+:root{--ink:#0a0a14;--paper:#fafaf7;--muted:#6b6b78;--accent:#1a00cc;--rule:#e6e6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Mono',ui-monospace,monospace;font-size:13.5px;line-height:1.55;padding:24px 20px 60px;max-width:900px;margin:0 auto;}
+h1{font-family:'Syne',ui-sans-serif,system-ui;font-weight:700;font-size:26px;margin:0 0 4px;letter-spacing:-0.01em;color:var(--accent);}
+.subtitle{color:var(--muted);font-size:12px;margin-bottom:24px;}
+.eyebrow{font-family:'Syne',ui-sans-serif,system-ui;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.hero-section{margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid var(--rule);}
+.bridge{font-style:italic;color:var(--ink);background:#fff;border-left:3px solid var(--accent);padding:10px 14px;margin-top:12px;border-radius:0 8px 8px 0;}
+.trend-card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
+.trend-card.hero{border-width:2px;border-color:var(--accent);box-shadow:0 2px 10px rgba(26,0,204,0.08);}
+.trend-cat{display:inline-block;font-family:'Syne',ui-sans-serif,system-ui;font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;border:1px solid;border-radius:20px;padding:3px 10px;margin-bottom:8px;}
+.trend-card h3{font-family:'Syne',ui-sans-serif,system-ui;font-weight:600;font-size:16px;margin:0 0 8px;}
+.trend-desc{margin:0 0 8px;}
+.trend-why,.trend-india{margin:0 0 6px;color:#333;}
+.trend-source{margin:8px 0 0;color:var(--muted);font-size:11px;}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.filter-btn{font-family:'Syne',ui-sans-serif,system-ui;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;background:#fff;border:1px solid var(--rule);border-radius:20px;padding:6px 14px;cursor:pointer;color:var(--muted);}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.trend-card.hidden{display:none;}
+</style>
+</head>
+<body>
+<h1>Mega Trends</h1>
+<div class="subtitle">Curated from BCG, Bain, McKinsey, Goldman Sachs, Blackstone, BlackRock, WEF, IMF and other credible sources — one spotlighted daily.</div>
+
+  <section class="hero-section">
+    <div class="eyebrow">Today's Mega Trend — 05 DEC 2026</div>
+    <div class="trend-card hero" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Semiconductor Sovereignty Race</h3>
+    <p class="trend-desc">Nations and chipmakers are racing to geographically diversify fabrication capacity as a geopolitical hedge; BCG estimates $2.3 trillion in new wafer-fab investment 2024–2032 (vs $720bn in the prior decade), with the US capex share rising to roughly 28% on subsidy programs like the CHIPS Act.</p>
+    <p class="trend-why"><b>Why now:</b> AI chip demand and export-control regimes are making fab capacity a national-security matter in 2026, not just a cost decision.</p>
+    <p class="trend-india"><b>India:</b> India is building its own semiconductor fabrication ambitions (Gujarat, Assam) to capture this reshoring wave.</p>
+    <p class="trend-source">BCG, 'Emerging Resilience in the Semiconductor Supply Chain' (2024)</p>
+  </div>
+    <p class="bridge">Services credit surging 28.3% YoY while capacity utilization sits at 77.4% signals that India's capex upcycle is now broad enough to absorb the kind of high-margin, tech-intensive manufacturing that semiconductor sovereignty strategies depend on — and the deposit gap forcing banks to ration credit will eventually make that capex more selective, favoring exactly the sectors governments are willing to subsidize.</p>
+  </section>
+<div class="eyebrow">Browse the full bank (46 trends)</div>
+<div class="filter-bar">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="policy">Policy</button>
+<button class="filter-btn" data-filter="technology">Technology</button>
+<button class="filter-btn" data-filter="other">Other</button>
+<button class="filter-btn" data-filter="climate">Climate</button>
+<button class="filter-btn" data-filter="consumer">Consumer</button>
+</div>
+<div id="trend-list">
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Unbalanced Multipolarity</h3>
+    <p class="trend-desc">Global power is fragmenting from a few dominant centers into many unevenly matched nations, with a more transactional US foreign policy, a recalibrating China, and rising Global South and European blocs. BCG groups this as the lead force in its 2025 framework on global business disruption.</p>
+    <p class="trend-why"><b>Why now:</b> Tariff escalation, export controls and shifting alliances are forcing 2026 corporate planning to assume multiple, competing rulebooks instead of one global order.</p>
+    <p class="trend-india"><b>India:</b> India is positioning itself as a swing power and alternative manufacturing hub amid this reordering.</p>
+    <p class="trend-source">BCG, 'Ten Forces Reshaping Global Business' (2025), bcg.com/publications/2025/ten-forces-reshaping-global-business</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>China's Economic Pivot</h3>
+    <p class="trend-desc">China is managing weak consumer spending, a prolonged property downturn, rising public debt and demographic decline as it moves away from its investment- and export-led growth model. BCG names this one of ten structural forces reshaping global business.</p>
+    <p class="trend-why"><b>Why now:</b> How Beijing manages this transition through 2026 shapes global commodity demand, trade flows and manufacturers' competitive positioning worldwide.</p>
+    <p class="trend-india"><b>India:</b> A slower, more domestically focused China widens India's opening to capture manufacturing investment and export share.</p>
+    <p class="trend-source">BCG, 'Ten Forces Reshaping Global Business' (2025)</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Rise of the Global South</h3>
+    <p class="trend-desc">More than 130 nations (roughly 62% of world population) are trading more with each other, not just with advanced economies; BCG projects Global South trade approaching $14 trillion annually by 2033, and the bloc overtook advanced economies as an FDI destination in 2023 ($525bn vs $464bn).</p>
+    <p class="trend-why"><b>Why now:</b> Tariff wars are pushing companies to diversify beyond the US and China in 2026, accelerating new South-South trade corridors right now.</p>
+    <p class="trend-india"><b>India:</b> India is both a leading member and a prime beneficiary of Global South-to-Global South trade and investment reallocation.</p>
+    <p class="trend-source">BCG, 'In a Multipolar World, the Global South Finds Its Moment' (2025), on.bcg.com/42UhQLn</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Reshoring &amp; Supply Chain Diversification</h3>
+    <p class="trend-desc">Companies are restructuring where they manufacture and source, moving from single-country dependence (especially China) toward friendshoring and regional networks; BCG found over 90% of North American manufacturers had already relocated some production or sourcing and planned further moves.</p>
+    <p class="trend-why"><b>Why now:</b> New 2025–2026 tariff regimes and export-control rules are pushing firms to finalize multi-year sourcing overhauls now rather than defer them.</p>
+    <p class="trend-india"><b>India:</b> India is a top beneficiary of 'China+1' diversification across electronics, textiles and pharma manufacturing.</p>
+    <p class="trend-source">BCG, 'Acting Decisively as Global Sourcing Shifts' (2025) / 'Harnessing the Tectonic Shifts in Global Manufacturing'</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Semiconductor Sovereignty Race</h3>
+    <p class="trend-desc">Nations and chipmakers are racing to geographically diversify fabrication capacity as a geopolitical hedge; BCG estimates $2.3 trillion in new wafer-fab investment 2024–2032 (vs $720bn in the prior decade), with the US capex share rising to roughly 28% on subsidy programs like the CHIPS Act.</p>
+    <p class="trend-why"><b>Why now:</b> AI chip demand and export-control regimes are making fab capacity a national-security matter in 2026, not just a cost decision.</p>
+    <p class="trend-india"><b>India:</b> India is building its own semiconductor fabrication ambitions (Gujarat, Assam) to capture this reshoring wave.</p>
+    <p class="trend-source">BCG, 'Emerging Resilience in the Semiconductor Supply Chain' (2024)</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Global Public Debt Surge</h3>
+    <p class="trend-desc">The IMF's Fiscal Monitor shows global gross government debt reached roughly 94% of GDP in 2025, projected to hit 100% by 2029 on current trends, with a tail-risk 'debt-at-risk' measure near 117% of GDP three years out.</p>
+    <p class="trend-why"><b>Why now:</b> Elevated debt is colliding with higher-for-longer rates and new fiscal demands (AI infrastructure, defense, aging costs), constraining government room to maneuver through 2029.</p>
+    <p class="trend-india"><b>India:</b> India's debt dynamics are comparatively contained, but global debt stress affects FII flows and the rupee.</p>
+    <p class="trend-source">IMF, Fiscal Monitor, April 2026, 'Fiscal Policy under Pressure: High Debt, Rising Risks'</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Geoeconomic Confrontation</h3>
+    <p class="trend-desc">WEF's Global Risks Report 2026 ranks geoeconomic confrontation — weaponized tariffs, export controls, sanctions and strategic competition — as the top global risk for 2026, up sharply year-on-year, alongside interstate conflict.</p>
+    <p class="trend-why"><b>Why now:</b> Major economies are explicitly using trade and investment policy as geopolitical leverage in 2026, raising costs and planning uncertainty for every multinational.</p>
+    <p class="trend-india"><b>India:</b> India must balance ties with the US, China, Russia and the Gulf while this confrontation intensifies around it.</p>
+    <p class="trend-source">World Economic Forum, Global Risks Report 2026 (January 2026)</p>
+  </div>
+<div class="trend-card" data-category="other">
+    <div class="trend-cat" style="color:#6b6b78;border-color:#6b6b78">Other</div>
+    <h3>Societal Polarization &amp; Erosion of Trust</h3>
+    <p class="trend-desc">WEF's Global Risks Report 2026 places societal polarization and misinformation/disinformation among the top five short-term global risks, reflecting fraying social cohesion and AI-amplified information ecosystems.</p>
+    <p class="trend-why"><b>Why now:</b> Elections and AI-generated content are compounding polarization risk into 2026–2028, making it an explicit board-level risk category now.</p>
+    <p class="trend-india"><b>India:</b> General/global — though India's scale makes platform governance and election-related misinformation a closely watched case.</p>
+    <p class="trend-source">World Economic Forum, Global Risks Report 2026</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Extreme Weather as the Dominant Long-Term Risk</h3>
+    <p class="trend-desc">WEF's 10-year risk horizon puts extreme weather events at #1, with five of the top ten long-term risks being environmental (biodiversity loss, critical earth-system change, resource shortages, pollution).</p>
+    <p class="trend-why"><b>Why now:</b> 2025–2026 heat, flood and storm losses are already compounding; insurers and governments are now treating this as structural rather than cyclical.</p>
+    <p class="trend-india"><b>India:</b> India faces acute exposure to heatwaves, erratic monsoons and flooding that strain agriculture, power demand and cities.</p>
+    <p class="trend-source">World Economic Forum, Global Risks Report 2026</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Widening Climate Protection Gap</h3>
+    <p class="trend-desc">Swiss Re Institute's 2025 sigma research puts the global natural-catastrophe 'protection gap' (insured vs total economic losses) at roughly $424 billion, up from $395 billion a year earlier, with insured share stuck near 27%; in emerging economies the gap often exceeds 90%.</p>
+    <p class="trend-why"><b>Why now:</b> Swiss Re attributes most of the widening to rising exposure, not just worse weather — meaning the gap keeps growing through 2026 unless insurance penetration and resilience spending both scale.</p>
+    <p class="trend-india"><b>India:</b> India's catastrophe-insurance penetration is among the lowest of major economies, leaving flood and cyclone losses largely uninsured.</p>
+    <p class="trend-source">Swiss Re Institute, 'Natural catastrophes in 2025' / natural catastrophe protection-gap research</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Water Stress as a Business Risk Multiplier</h3>
+    <p class="trend-desc">BCG and WWF's Water Risk Filter analysis finds roughly 30% of global GDP and 34% of world population already sit in high water-risk locations, projected to rise to 43% of GDP and 51% of population by 2050 under business-as-usual.</p>
+    <p class="trend-why"><b>Why now:</b> Water scarcity is already disrupting manufacturing, agriculture and chip-fab/data-center siting decisions in 2026, not a distant 2050 problem.</p>
+    <p class="trend-india"><b>India:</b> India faces acute groundwater depletion and monsoon-dependent water stress across its most industrialized and agricultural states.</p>
+    <p class="trend-source">BCG &amp; WWF, 'Navigating the Waters: Strategic Solutions for Water Resilience' (2023)</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Grid Bottleneck in the Energy Transition</h3>
+    <p class="trend-desc">McKinsey projects global transmission-and-distribution investment more than doubling from about $443 billion in 2025 to $970 billion annually by 2050, calling the grid 'the energy transition's ultimate speed limit' as expansion trails generation buildout by 3–5 years in most major markets.</p>
+    <p class="trend-why"><b>Why now:</b> AI data centers, EV charging and electrification are straining grids right now in 2026, making permitting and transmission capacity the binding constraint on new power projects.</p>
+    <p class="trend-india"><b>India:</b> India's grid and transmission capacity must scale fast to support its renewable targets and rising demand from manufacturing and data centers.</p>
+    <p class="trend-source">McKinsey, grid investment / 'Staying connected: The investment challenge for electric grids' research (2026)</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Record Renewable Capacity Buildout</h3>
+    <p class="trend-desc">The world added roughly 800 GW of renewable capacity in 2025 (IEA) — the 23rd consecutive record year — with China contributing nearly 500 GW (over 60% of global growth); solar PV additions alone reached 510–605 GW depending on methodology (IEA/IRENA).</p>
+    <p class="trend-why"><b>Why now:</b> Renewables are now the cheapest new power source in most markets; 2025's record sets the baseline 2026 additions must beat to keep pace with AI-driven electricity demand.</p>
+    <p class="trend-india"><b>India:</b> India has committed to 500 GW of non-fossil capacity by 2030 and is one of the largest annual contributors to global solar additions.</p>
+    <p class="trend-source">IEA, Global Energy Review 2026; IRENA renewable capacity statistics 2026</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>AI-Driven Power Demand Surge</h3>
+    <p class="trend-desc">Goldman Sachs Asset Management's 2026 Investment Outlook names energy and power demand — specifically fueled by energy-intensive AI data centers — as a top megatrend alongside economic security and sustainable investing.</p>
+    <p class="trend-why"><b>Why now:</b> Hyperscaler AI data-center capex is colliding with constrained grid capacity in 2026, making power procurement, not chips, the new scaling bottleneck.</p>
+    <p class="trend-india"><b>India:</b> India's data-center buildout (Mumbai, Chennai, Hyderabad corridors) is hitting the same power and land constraints as global hyperscalers expand locally.</p>
+    <p class="trend-source">Goldman Sachs Asset Management, 'Evolving Thematic Landscapes and Megatrends in 2026' (November 2025)</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Generative AI Productivity Wave</h3>
+    <p class="trend-desc">McKinsey Global Institute estimates generative AI could add $2.6–4.4 trillion annually across 63 analyzed use cases, concentrated in customer operations, marketing/sales, software engineering and R&amp;D, potentially lifting labor productivity growth through 2040.</p>
+    <p class="trend-why"><b>Why now:</b> Enterprises are moving from pilots to production deployment of generative/agentic AI in 2026, making realized (not projected) productivity gains the live test of this thesis.</p>
+    <p class="trend-india"><b>India:</b> India's large IT-services and GCC workforce is both a major adopter and the sector most exposed to AI-driven productivity disruption.</p>
+    <p class="trend-source">McKinsey Global Institute, 'The economic potential of generative AI: The next productivity frontier' (2023)</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Agentic AI &amp; the Automation of Work</h3>
+    <p class="trend-desc">McKinsey Global Institute's November 2025 report finds current technology could technically automate activities covering about 57% of US work hours; a related 2026 report estimates automation could eventually reduce US labor demand by 21% of work hours (~36 million jobs).</p>
+    <p class="trend-why"><b>Why now:</b> 2026 is the year enterprises shift from AI 'assistants' to autonomous agents handling multi-step workflows, forcing active workforce-transition management rather than hypothetical planning.</p>
+    <p class="trend-india"><b>India:</b> India's outsourcing- and GCC-heavy employment base is especially sensitive to task-level automation of IT-services and back-office work.</p>
+    <p class="trend-source">McKinsey Global Institute, 'Agents, robots, and us: Skill partnerships in the age of AI' (Nov 2025); 'Workforce in motion' (2026)</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Thirteen Frontier Technology Trends</h3>
+    <p class="trend-desc">McKinsey's Technology Trends Outlook 2025 tracks 13 'frontier' technology clusters — including application-specific semiconductors, advanced connectivity, cloud/edge computing, immersive reality, quantum, and future-of-space/future-of-energy technologies — with AI as a cross-cutting amplifier.</p>
+    <p class="trend-why"><b>Why now:</b> These technologies are moving into commercial deployment simultaneously in 2026, compounding each other's cost curves and capabilities.</p>
+    <p class="trend-india"><b>India:</b> India is building domestic capacity across several of these areas (semiconductors, quantum mission, space launch) as part of its tech self-reliance push.</p>
+    <p class="trend-source">McKinsey, 'The Top Trends in Tech' / Technology Trends Outlook 2025</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Space Economy Commercialization</h3>
+    <p class="trend-desc">McKinsey and the World Economic Forum project the global space economy roughly tripling from about $630 billion (2023) to $1.8 trillion by 2035, driven mainly by terrestrial-adjacent sectors — supply chain/transport, food/beverage, defense, retail/consumer and digital communications.</p>
+    <p class="trend-why"><b>Why now:</b> Falling launch costs and proliferating satellite constellations are making space infrastructure a direct input to logistics, telecom and defense planning in 2026.</p>
+    <p class="trend-india"><b>India:</b> ISRO's commercial launch services and India's growing private space sector are becoming meaningful export and investment niches.</p>
+    <p class="trend-source">McKinsey &amp; World Economic Forum, 'Space: The $1.8 Trillion Opportunity for Global Economic Growth' (2024)</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Critical Minerals Race for the Energy Transition</h3>
+    <p class="trend-desc">McKinsey's Global Materials Perspective projects energy-transition material demand (copper, lithium, rare earths, nickel) growing at roughly 4.5% CAGR through 2035, even as most reserves sit outside the top-three producing countries for each mineral.</p>
+    <p class="trend-why"><b>Why now:</b> Export restrictions on critical minerals — now expanding beyond raw ore to scrap metal — are actively disrupting EV, battery and grid-equipment supply chains in 2025–2026.</p>
+    <p class="trend-india"><b>India:</b> India is pursuing critical-mineral supply agreements and domestic battery manufacturing to cut import dependence for its EV and renewables buildout.</p>
+    <p class="trend-source">McKinsey, 'Global Materials Perspective 2025/2026'; WEF/McKinsey, 'Securing Minerals for the Energy Transition'</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Biopharma's Patent Cliff &amp; Business-Model Strain</h3>
+    <p class="trend-desc">BCG finds biopharma shareholder returns flatlined near 0% from 2021–2025 (vs 16% for the S&amp;P 500) even as pipelines accelerate; China now contributes roughly 30% of the global biotech pipeline, and preclinical company valuations collapsed from ~$500M (2021) to under $50M today.</p>
+    <p class="trend-why"><b>Why now:</b> A wave of major patent expirations through the late 2020s is forcing biopharma to rethink R&amp;D funding just as AI-driven drug discovery compresses development timelines — both pressures are live in 2026.</p>
+    <p class="trend-india"><b>India:</b> India's generics and biosimilars industry directly benefits as originator patents expire, while Indian biotech raises its own R&amp;D profile.</p>
+    <p class="trend-source">BCG, 'Biopharma's Patent Cliff Puts Costs Front and Center' (2025) / 'Reimagining Business Models: Biopharma Trends 2026' (Jan 2026)</p>
+  </div>
+<div class="trend-card" data-category="consumer">
+    <div class="trend-cat" style="color:#1a00cc;border-color:#1a00cc">Consumer</div>
+    <h3>GLP-1 / Anti-Obesity Drug Economic Impact</h3>
+    <p class="trend-desc">Goldman Sachs Research estimated anti-obesity GLP-1 drugs could lift US GDP by roughly 0.4–1% depending on adoption (30–60 million users), via reduced lost work hours and obesity-related healthcare costs; a related note sized combined health-breakthrough GDP impact at 1.3%.</p>
+    <p class="trend-why"><b>Why now:</b> Oral GLP-1 formulations and expanding insurance coverage are pushing adoption from early-adopter niches into mass-market consumer health in 2026, already visible in food and restaurant earnings.</p>
+    <p class="trend-india"><b>India:</b> India faces a rising obesity/diabetes burden and could become both a major consumer market and a generic-manufacturing hub for these drugs.</p>
+    <p class="trend-source">Goldman Sachs Research, 'Obesity drugs are among breakthroughs forecast GDP' (2024)</p>
+  </div>
+<div class="trend-card" data-category="consumer">
+    <div class="trend-cat" style="color:#1a00cc;border-color:#1a00cc">Consumer</div>
+    <h3>Longevity Economy</h3>
+    <p class="trend-desc">Morgan Stanley's research frames extended lifespans and healthier aging as reshaping healthcare, housing, consumer goods and financial planning, spanning AI-enabled healthcare cost reduction, senior housing demand and retirement-system redesign.</p>
+    <p class="trend-why"><b>Why now:</b> The ratio of working-age people to seniors in advanced economies and China is set to halve by 2050 (per McKinsey), making longevity-driven redesign an urgent 2026 issue, not a distant one.</p>
+    <p class="trend-india"><b>India:</b> India's population is aging faster than its income growth in several states, an early test case for 'aging before getting rich.'</p>
+    <p class="trend-source">Morgan Stanley, 'The Longevity Effect' (November 2025); 'Four Standout Investment Themes for 2025'</p>
+  </div>
+<div class="trend-card" data-category="other">
+    <div class="trend-cat" style="color:#6b6b78;border-color:#6b6b78">Other</div>
+    <h3>Demographic Inversion / Youth Deficit</h3>
+    <p class="trend-desc">McKinsey Global Institute argues falling fertility — not aging per se — is the dominant driver of demographic change: two-thirds of the world's population now lives below replacement-level fertility (2.1), and the working-age-to-senior ratio in advanced economies and China will halve (roughly four-to-one to two-to-one) by 2050.</p>
+    <p class="trend-why"><b>Why now:</b> China, South Korea and much of Europe are already past the theoretical stage — labor shortages, pension strain and immigration policy are live 2026 political issues tied directly to this trend.</p>
+    <p class="trend-india"><b>India:</b> India remains one of the few large economies with a youthful population, a demographic dividend McKinsey's own research frames as time-limited.</p>
+    <p class="trend-source">McKinsey Global Institute, 'Dependency and depopulation? Confronting the consequences of a new demographic reality' (January 2025)</p>
+  </div>
+<div class="trend-card" data-category="other">
+    <div class="trend-cat" style="color:#6b6b78;border-color:#6b6b78">Other</div>
+    <h3>Global Capital Shortfall from Aging Savers</h3>
+    <p class="trend-desc">McKinsey Global Institute's 'coming demographic deficit' research projects a global household-savings shortfall as aging populations draw down assets rather than accumulate them, naming the US as the largest source of this gap (~$19 trillion) with Japan second (~$8 trillion).</p>
+    <p class="trend-why"><b>Why now:</b> As boomers in the US, Europe, Japan and China shift from saving to drawing down retirement assets through the late 2020s, global capital availability for investment could tighten structurally.</p>
+    <p class="trend-india"><b>India:</b> India's younger population and rising household savings rate could position it as a relative capital-surplus economy as advanced-economy savings shrink.</p>
+    <p class="trend-source">McKinsey Global Institute, 'The coming demographic deficit'</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>AI Infrastructure Financing &amp; the Rise of Private Credit</h3>
+    <p class="trend-desc">Blackstone's 2026 Investment Perspectives names AI investment (data centers, power, electrification) as the dominant 2026 macro force, arguing AI capex demand is outgrowing bank balance sheets and pushing financing into private credit and private markets.</p>
+    <p class="trend-why"><b>Why now:</b> Hyperscaler AI capex announced through 2025–2026 exceeds what public markets and bank lending alone can efficiently absorb, actively reshaping corporate financing structures.</p>
+    <p class="trend-india"><b>India:</b> Blackstone and peers explicitly name India a priority market for private capital deployment alongside their AI infrastructure thesis.</p>
+    <p class="trend-source">Blackstone, '2026 Investment Perspectives' (Office of the CIO, January 2026) / '2026 Mid-Year Investment Perspectives'</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Five Mega Forces Reshaping Investment Portfolios</h3>
+    <p class="trend-desc">BlackRock's thematic framework organizes markets around five structural 'mega forces': digital disruption/AI, geopolitical fragmentation, the low-carbon transition, demographic divergence, and the future of finance — arguing these are permanently rewriting historical market relationships.</p>
+    <p class="trend-why"><b>Why now:</b> BlackRock argues 2025–2026 is when these forces are breaking long-standing correlations between inflation, rates and growth, forcing a rethink of portfolio construction.</p>
+    <p class="trend-india"><b>India:</b> BlackRock's framework explicitly treats demographic divergence as favoring younger-population economies like India relative to aging developed markets.</p>
+    <p class="trend-source">BlackRock Investment Institute, Global Outlook / 'Megatrends and Thematic Investing' framework</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Multipolar World Order (Investment Lens)</h3>
+    <p class="trend-desc">Morgan Stanley's 2026 investment themes name 'The Multipolar World' alongside AI/technology diffusion and the future of energy, reflecting a shift from a US-centric to a multi-center global economic and security order investors must now price in directly.</p>
+    <p class="trend-why"><b>Why now:</b> Trade realignment, new regional blocs and shifting defense spending are actively repricing currencies, commodities and equities through 2026.</p>
+    <p class="trend-india"><b>India:</b> India's strategic positioning between the US, China and Gulf states is a direct beneficiary of a less single-bloc-dependent order.</p>
+    <p class="trend-source">Morgan Stanley, 'Four Key Investment Themes for 2026'</p>
+  </div>
+<div class="trend-card" data-category="other">
+    <div class="trend-cat" style="color:#6b6b78;border-color:#6b6b78">Other</div>
+    <h3>Superfluid Enterprise: The Reorganization of Work</h3>
+    <p class="trend-desc">EY's Megatrends 2026 report frames 'superfluid enterprise' — organizations dissolving fixed functional silos and hierarchies for fluid, AI-augmented teams that reconfigure around tasks rather than roles — as one of two throughlines across its eight scenario-based megatrends.</p>
+    <p class="trend-why"><b>Why now:</b> Agentic AI adoption in 2026 is forcing companies to redesign org charts and workflows simultaneously, not simply automate existing processes.</p>
+    <p class="trend-india"><b>India:</b> India's large services/GCC workforce is a live testbed for these fluid, AI-augmented operating models as global enterprises restructure delivery here.</p>
+    <p class="trend-source">EY, 'Megatrends 2026' report</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Capitalism Rebalanced</h3>
+    <p class="trend-desc">EY's Megatrends 2026 names 'capitalism rebalanced' as its second throughline, questioning whether shareholder primacy, global trade rules and tax systems must adapt to rising inequality, climate costs and geopolitical fragmentation.</p>
+    <p class="trend-why"><b>Why now:</b> Populism, wealth-tax debates and ESG backlash-and-rebound cycles are putting this question squarely on 2026 corporate and government agendas.</p>
+    <p class="trend-india"><b>India:</b> India's debates over labor codes and extending social security to gig workers echo this global rebalancing conversation.</p>
+    <p class="trend-source">EY, 'Megatrends 2026' report</p>
+  </div>
+<div class="trend-card" data-category="other">
+    <div class="trend-cat" style="color:#6b6b78;border-color:#6b6b78">Other</div>
+    <h3>Five Global Shifts Reshaping the World</h3>
+    <p class="trend-desc">PwC's November 2025 Megatrends report identifies five interacting global shifts — climate change, technological disruption, demographic shifts, a fracturing world, and social instability — arguing feedback loops between them are accelerating change faster than earlier forecasts anticipated.</p>
+    <p class="trend-why"><b>Why now:</b> PwC explicitly argues these trends compound each other faster than expected, making 2026 planning that treats them as independent variables likely to be wrong.</p>
+    <p class="trend-india"><b>India:</b> General/global — India sits at the intersection of several shifts (climate vulnerability, demographic dividend, fracturing trade order) simultaneously.</p>
+    <p class="trend-source">PwC, 'Megatrends: Five global shifts reshaping the world we live in' (November 2025)</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Digital Trust &amp; Cybersecurity as Revenue Drivers</h3>
+    <p class="trend-desc">McKinsey research finds 'digital trust leader' companies are 1.6x more likely to see revenue and EBIT growth of at least 10%, while 40% of surveyed consumers say they've stopped doing business with a company after a data-protection failure; newer McKinsey work renames cybersecurity 'cybersecurity and trustworthy systems' to address AI agents as a new identity/access risk.</p>
+    <p class="trend-why"><b>Why now:</b> Autonomous AI agents acting on company systems in 2026 are creating new classes of access and identity risk that legacy cybersecurity frameworks weren't built for.</p>
+    <p class="trend-india"><b>India:</b> India's rapid digitization of finance (UPI) and government services makes digital trust and cyber-resilience a national-scale, not just corporate, priority.</p>
+    <p class="trend-source">McKinsey, 'Why Digital Trust Truly Matters'; McKinsey Technology Trends Outlook (cybersecurity chapter)</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>UPI-Style Real-Time Payments Going Global</h3>
+    <p class="trend-desc">BCG and India's NPCI jointly found UPI represents roughly 50% of global real-time payment transaction volume and 84% of India's retail digital payments across 99%+ of India's pin codes, positioning India's rails as a model other countries are now adapting.</p>
+    <p class="trend-why"><b>Why now:</b> Several countries are actively adapting UPI-like rails in 2025–2026, while BCG separately projects real-time payment growth moderating to ~4% annually, shifting the next phase toward lending and merchant services.</p>
+    <p class="trend-india"><b>India:</b> This is an India-originated, India-led trend; McKinsey notes UPI's growth is pressuring Indian banks and fintechs to find revenue beyond payments.</p>
+    <p class="trend-source">BCG &amp; NPCI, 'UPI: The Global Benchmark for Digital Payments' (October 2025); BCG Global Payments Report (Sept 2025)</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>India's Global Capability Centers (GCC) Boom</h3>
+    <p class="trend-desc">India's GCC sector — multinationals' in-house tech, R&amp;D and operations hubs — is projected (per McKinsey-linked research) to reach roughly $105 billion in revenue and employ around 2.8 million people by 2030, evolving from cost-arbitrage back offices into AI-native innovation hubs.</p>
+    <p class="trend-why"><b>Why now:</b> EY's November 2025 GCC Pulse Survey finds rapid 2025–2026 adoption of agentic AI and enterprise-grade automation inside these centers, marking a structural shift in their role.</p>
+    <p class="trend-india"><b>India:</b> This trend is fundamentally India-centric — India hosts the large majority of the world's GCCs and is the testing ground for its AI-era evolution.</p>
+    <p class="trend-source">McKinsey (cited in Indian business press, 2025); EY, 'Global Capability Center (GCC) Pulse Survey' (November 2025)</p>
+  </div>
+<div class="trend-card" data-category="consumer">
+    <div class="trend-cat" style="color:#1a00cc;border-color:#1a00cc">Consumer</div>
+    <h3>India's Rising Consumer Class &amp; Retail Boom</h3>
+    <p class="trend-desc">BCG's 'Winning in Bharat &amp; India: The Retail Kaleidoscope' (2025) finds India's retail market reshaped by rising affluence, a growing middle class, more women in the workforce, and a shifting age structure in which the 45+ cohort becomes the largest consumer segment within a decade.</p>
+    <p class="trend-why"><b>Why now:</b> BCG separately finds India among the world's most optimistic consumer markets as of December 2025, with easing inflation directly shaping 2026 consumption.</p>
+    <p class="trend-india"><b>India:</b> This is an explicitly India-specific trend — the core domestic consumer growth story underpinning India's retail and consumption sectors.</p>
+    <p class="trend-source">BCG, 'Winning in Bharat &amp; India: The Retail Kaleidoscope' (2025)</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Africa's Rising Role in Global Supply Chains</h3>
+    <p class="trend-desc">BCG's 2025 analysis highlights Africa's growing strategic importance in global supply chains and trade as part of the broader Global South reallocation, even as US tariff threats put up to 2% of some African economies' GDP (e.g., South Africa) at risk.</p>
+    <p class="trend-why"><b>Why now:</b> Companies diversifying away from China-concentrated sourcing in 2025–2026 are increasingly evaluating African manufacturing and critical-minerals capacity as a genuine alternative.</p>
+    <p class="trend-india"><b>India:</b> India is deepening trade and investment ties with Africa (pharma exports, payment-rail exports, critical minerals) as both regions rise together.</p>
+    <p class="trend-source">BCG, 'BCG report shows strategic importance of Africa in global supply chains' (2025)</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Circular Economy &amp; Resource Productivity</h3>
+    <p class="trend-desc">McKinsey's long-running circular-economy research estimates material-efficiency gains worth more than $1 trillion a year in potential value, spanning recycling, remanufacturing and extended product life across plastics, batteries and textiles.</p>
+    <p class="trend-why"><b>Why now:</b> Extended producer-responsibility regulation (especially in the EU) and critical-minerals supply constraints are turning circularity from a sustainability talking point into a cost and supply-security necessity in 2026.</p>
+    <p class="trend-india"><b>India:</b> India's Extended Producer Responsibility rules for plastics/e-waste and its EV battery-recycling push make circularity an active regulatory priority.</p>
+    <p class="trend-source">McKinsey, 'Mapping the benefits of a circular economy' / 'Remaking the industrial economy'</p>
+  </div>
+<div class="trend-card" data-category="climate">
+    <div class="trend-cat" style="color:#0a8a3a;border-color:#0a8a3a">Climate</div>
+    <h3>Climate-Driven Reconfiguration of Global Trade</h3>
+    <p class="trend-desc">PwC's Megatrends research links climate change directly to broader 'geoeconomic reconfiguration,' arguing climate impacts, technological disruption and fracturing geopolitics are now mutually reinforcing forces reshaping where companies locate production and source inputs.</p>
+    <p class="trend-why"><b>Why now:</b> 2025–2026 carbon border taxes (e.g., the EU's CBAM), water-stressed manufacturing hubs, and weather-disrupted logistics are making climate risk a trade-policy issue simultaneously with a physical one.</p>
+    <p class="trend-india"><b>India:</b> India's exporters face rising exposure to carbon border adjustment mechanisms in the EU and other climate-linked trade barriers.</p>
+    <p class="trend-source">PwC, 'Climate, tech, fracturing geopolitics driving global geoeconomic reconfiguration' (2025), citing PwC Megatrends November 2025</p>
+  </div>
+<div class="trend-card" data-category="policy">
+    <div class="trend-cat" style="color:#b0700f;border-color:#b0700f">Policy</div>
+    <h3>Weaponization of Trade Policy / Economic Nationalism</h3>
+    <p class="trend-desc">BCG's Ten Forces report names sharp US tariff increases, deregulation-driven reshoring, and a more transactional US foreign-policy posture as a defining 2025–2026 force, part of a broader rise in economic nationalism across major economies.</p>
+    <p class="trend-why"><b>Why now:</b> Tariff and export-control decisions made through 2025–2026 are repricing global supply chains and corporate capex plans in real time.</p>
+    <p class="trend-india"><b>India:</b> India must calibrate trade policy and bilateral deals (US, UK, EU) carefully as major economies turn more protectionist simultaneously.</p>
+    <p class="trend-source">BCG, 'Ten Forces Reshaping Global Business' (2025)</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Sovereign AI &amp; Tech Fragmentation</h3>
+    <p class="trend-desc">Bain's Technology Report 2025 ('Sovereign Tech in a Fragmented World') frames semiconductors as the pressure point at the center of today's geopolitical tensions, arguing technology decoupling between major blocs is accelerating but remains uneven and far from complete.</p>
+    <p class="trend-why"><b>Why now:</b> Export-control regimes on advanced chips and AI models are pushing countries to pursue 'sovereign AI' compute and model capabilities in 2026 rather than rely on a single bloc's tech stack.</p>
+    <p class="trend-india"><b>India:</b> India's sovereign AI compute mission (IndiaAI Mission, domestic GPU clusters) is a direct manifestation of this fragmentation.</p>
+    <p class="trend-source">Bain &amp; Company, 'Sovereign Tech in a Fragmented World: Technology Report 2025'</p>
+  </div>
+<div class="trend-card" data-category="other">
+    <div class="trend-cat" style="color:#6b6b78;border-color:#6b6b78">Other</div>
+    <h3>Gen Z's Pragmatic Idealism in the Workplace</h3>
+    <p class="trend-desc">Younger workers increasingly say they want employers whose values align with their own, but EY and Deloitte surveys find they weigh this pragmatically against pay and job security; nearly half of both Gen Z and millennials say they've left a job over values misalignment.</p>
+    <p class="trend-why"><b>Why now:</b> As labor markets cool in 2026, employers are testing whether values-based branding still matters when job security becomes scarcer — a live retention-strategy tension.</p>
+    <p class="trend-india"><b>India:</b> India's large, young urban workforce (IT, GCC, startups) is a key battleground for this values-versus-pay tension as hiring slows in 2026.</p>
+    <p class="trend-source">EY, 'US Generation Survey' (2025); Deloitte, '2025 Gen Z and Millennial Survey'</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Quantum Computing's Commercial Inflection</h3>
+    <p class="trend-desc">McKinsey's Technology Trends Outlook tracks quantum technologies as one of 13 frontier trends, noting accelerating investment and early commercial use cases in cryptography, materials science and optimization, even as large-scale fault-tolerant quantum computing remains years away.</p>
+    <p class="trend-why"><b>Why now:</b> 2025–2026 has seen major cloud providers and national programs sharply increase quantum compute investment, pulling forward commercial pilot timelines.</p>
+    <p class="trend-india"><b>India:</b> India's National Quantum Mission is funding domestic quantum computing and communication research as part of this global race.</p>
+    <p class="trend-source">McKinsey, Technology Trends Outlook 2025</p>
+  </div>
+<div class="trend-card" data-category="technology">
+    <div class="trend-cat" style="color:#6b1acc;border-color:#6b1acc">Technology</div>
+    <h3>Advanced Connectivity (5G-Advanced/6G Buildout)</h3>
+    <p class="trend-desc">McKinsey's tech-trends research tracks advanced connectivity — 5G-Advanced rollout and early 6G research — as a frontier trend enabling the low-latency, high-bandwidth networks that AI, autonomous systems and immersive technologies depend on.</p>
+    <p class="trend-why"><b>Why now:</b> Telecom operators are making multi-year capex decisions on network upgrades now, in 2026, to support surging AI and IoT traffic.</p>
+    <p class="trend-india"><b>India:</b> India's fast 5G rollout positions its telecom sector as both infrastructure provider and testbed for monetizing advanced connectivity.</p>
+    <p class="trend-source">McKinsey, Technology Trends Outlook 2025</p>
+  </div>
+<div class="trend-card" data-category="consumer">
+    <div class="trend-cat" style="color:#1a00cc;border-color:#1a00cc">Consumer</div>
+    <h3>Rapid &amp; Quick Commerce Reshaping Retail</h3>
+    <p class="trend-desc">BCG projects India's 'rapid commerce' segment (4–6 hour delivery, sitting between quick commerce and standard e-commerce) becoming a $20+ billion GMV opportunity by 2030; Bain's 'How India Shops Online' finds quick commerce already over two-thirds of e-grocery orders and ~10% of total e-retail spend, growing 40%+ annually through 2030.</p>
+    <p class="trend-why"><b>Why now:</b> Categories beyond groceries — skincare, electronics, fashion — are now fueling same-day/rapid delivery demand, forcing retailers to redesign logistics networks in 2026.</p>
+    <p class="trend-india"><b>India:</b> This is an explicitly India-centric and India-led consumer-retail trend, among the fastest-growing quick-commerce markets globally.</p>
+    <p class="trend-source">BCG &amp; DTDC, 'The Emergence of Rapid Commerce in India' (2025); Bain, 'How India Shops Online' (2025/2026)</p>
+  </div>
+<div class="trend-card" data-category="consumer">
+    <div class="trend-cat" style="color:#1a00cc;border-color:#1a00cc">Consumer</div>
+    <h3>Expansion of the Emerging-Market Middle Class</h3>
+    <p class="trend-desc">Oxford Economics projects emerging-market middle-class households roughly doubling from 354 million (2024) to 687 million by 2034, with nearly half of that growth concentrated in China, alongside substantial expansion across South and Southeast Asia.</p>
+    <p class="trend-why"><b>Why now:</b> This decade-long consumption shift is already redirecting global consumer-goods investment toward emerging Asia rather than saturated developed markets, a reallocation actively underway in 2026.</p>
+    <p class="trend-india"><b>India:</b> India is one of the largest contributors to this emerging-market middle-class expansion outside China, per the same research.</p>
+    <p class="trend-source">Oxford Economics, 'The Future of the Middle Class in Emerging Markets' (October 2024)</p>
+  </div>
+<div class="trend-card" data-category="consumer">
+    <div class="trend-cat" style="color:#1a00cc;border-color:#1a00cc">Consumer</div>
+    <h3>Value-Seeking Shift in China's Consumer Market</h3>
+    <p class="trend-desc">Bain's China Shopper Report finds premiumization stalling broadly in China's FMCG market — 2024 average selling prices fell even as volumes grew, with premium-tier value shrinking in facial tissue, packaged water, skincare and yogurt as shoppers shift to private-label and value brands; 2025 data shows continued value-seeking behavior spreading to lower-tier cities and older households.</p>
+    <p class="trend-why"><b>Why now:</b> This marks a structural reversal of the premiumization narrative that drove China consumer strategy for a decade, forcing global brands to rebuild their China go-to-market models in 2026.</p>
+    <p class="trend-india"><b>India:</b> General/global — though it is a cautionary signal for brands assuming India's rising middle class will automatically replicate China's earlier premiumization trajectory.</p>
+    <p class="trend-source">Bain &amp; Company / Worldpanel, 'China Shopper Report 2025' (Vol. 1) and 'China Shopper Report 2026'</p>
+  </div>
+<div class="trend-card" data-category="consumer">
+    <div class="trend-cat" style="color:#1a00cc;border-color:#1a00cc">Consumer</div>
+    <h3>The Sustainability Intention-Action Gap</h3>
+    <p class="trend-desc">BCG's consumer-sustainability research (surveying ~19,000 consumers across eight countries) finds up to 80% of consumers claim concern about sustainability, but 70% are wary of corporate sustainability claims, and actual willingness to pay more is low (as low as 12% in some markets) — a persistent gap between stated preference and purchase behavior.</p>
+    <p class="trend-why"><b>Why now:</b> As 'greenhushing' and ESG-backlash dynamics collide with real climate-driven cost pressures in 2026, brands must navigate consumers who say they want sustainability but shop mostly on price and functional need.</p>
+    <p class="trend-india"><b>India:</b> General/global — relevant to India's own rapidly growing but price-sensitive consumer base as sustainable product categories scale up.</p>
+    <p class="trend-source">BCG, 'Consumers Are the Key to Taking Green Mainstream' / 'Making Sustainable Products Mainstream'</p>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#trend-list .trend-card').forEach(card => {
+      card.classList.toggle('hidden', f !== 'all' && card.dataset.category !== f);
+    });
+  });
+});
+</script>
+</body>
+</html>

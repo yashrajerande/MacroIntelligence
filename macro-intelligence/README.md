@@ -97,6 +97,8 @@ SKIP_SUPABASE=true SKIP_GIT_PUSH=true node agents/CEO/orchestrate.js
 | 17 | **CriticReviewer** | ConglomeratesTracker | Stress-tests draft, gates publication, runs deterministic + LLM checks | LLM + Code | Sonnet |
 | 18 | **Publisher (Conglomerates)** | ConglomeratesTracker | HTML render, root tab shell update, git commit/push | Code only | — |
 | 19 | **Voice Assistant** | Interaction (standalone, not a pipeline phase) | Spoken Q&A over the day's published dashboard, driven by a mic button on the page — speech-to-text and text-to-speech run in the browser; a Supabase edge function assembles the full day's data and answers, calling back into Rabbit Hole's own context functions as tools to "go deeper" on a signal or regime by voice | LLM, tool use | Haiku |
+| 20 | **MegaTrendCurator** | MegaTrends | Picks today's spotlight from a 46-trend curated bank (BCG/Bain/McKinsey/Goldman Sachs/Blackstone/BlackRock/WEF/IMF/IEA) — pure-code keyword-relevance scoring against today's news, one Haiku call for a one-sentence bridge to today's headline | Code + LLM | Haiku |
+| 21 | **ScenarioArchitect** | ScenariosStressTesting | Picks two low-probability/high-impact variables per week (Monday) from a 20-variable curated bank (Eurasia Group, WEF, IMF, BIS/NGFS) — pure-code scoring, one Haiku call to build the resulting 2x2 scenario matrix and flag the week's spotlight quadrant | Code + LLM | Haiku |
 
 **Execution order:** DataIntelligence → Analysis → Editorial → Production → Infrastructure
 
@@ -105,6 +107,26 @@ A separate department running once a month on the 1st. Produces a
 strategic-power report on the top 21 Indian conglomerates. Output
 publishes to GitHub Pages as a tab on the MacroIntelligence root. See
 `agents/ConglomeratesTracker/README.md` for details.
+
+## MegaTrends (Daily)
+A standalone department, one agent (MegaTrendCurator), running as part
+of the daily pipeline. Tracks a curated bank of global mega trends
+(`src/data/mega-trends.json`, 46 entries across consumer/technology/
+policy/climate/other, each hand-sourced from a real report) and spotlights
+one per day via pure-code relevance scoring against that day's news — no
+new secret, reuses the existing `ANTHROPIC_API_KEY` and budget ledger.
+Publishes to `output/megatrends/index.html`, its own root tab.
+
+## Scenarios & Stress Testing (Weekly)
+A standalone department, one agent (ScenarioArchitect), running as part
+of the daily pipeline but only producing (and spending) on Mondays.
+Tracks a curated bank of low-probability/high-severe-impact global
+variables (`src/data/scenario-variables.json`, 20 entries, each with two
+poles and real sourcing from Eurasia Group Top Risks/WEF Global Risks
+Report/IMF Article IV/BIS-NGFS climate stress-testing), picks two per
+week by relevance to that week's news, and builds a 2x2 combined-outcome
+matrix with one quadrant flagged as the week's spotlight. Publishes to
+`output/scenarios/index.html`, its own root tab.
 
 ```bash
 npm run conglomerates:test    # zero-cost pre-flight (14 assertions)

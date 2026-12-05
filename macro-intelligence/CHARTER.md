@@ -44,7 +44,13 @@ notifies via the log, and exits cleanly with code 1. A partial dashboard
 is never committed.
 
 ## The Product
-A single self-contained HTML file. Light mode. CRED-aesthetic. Syne +
-DM Mono fonts. Deep indigo accent (#1a00cc). Identical UX to the existing
-macro-intelligence-light.html template. The template is law — never
-rebuild the CSS, layout, or JS. Only fill the data slots.
+The Daily Macro dashboard is a single self-contained HTML file. Light mode.
+CRED-aesthetic. Syne + DM Mono fonts. Deep indigo accent (#1a00cc). Identical
+UX to the existing macro-intelligence-light.html template. The template is
+law — never rebuild the CSS, layout, or JS. Only fill the data slots.
+
+Additional departments publish as their own standalone tab (Conglomerates,
+Mega Trends, Scenarios & Stress Testing — see `src/utils/root-shell.js`,
+the single source of truth for which tabs exist) — each a separate
+self-contained page sharing the same design tokens, never folded into
+the Daily Macro template itself.

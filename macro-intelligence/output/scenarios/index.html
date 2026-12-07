@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scenarios — MacroIntelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap');
+:root{--ink:#0a0a14;--paper:#fafaf7;--muted:#6b6b78;--accent:#1a00cc;--rule:#e6e6e0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Mono',ui-monospace,monospace;font-size:13.5px;line-height:1.55;padding:24px 20px 60px;max-width:900px;margin:0 auto;}
+h1{font-family:'Syne',ui-sans-serif,system-ui;font-weight:700;font-size:26px;margin:0 0 4px;letter-spacing:-0.01em;color:var(--accent);}
+.subtitle{color:var(--muted);font-size:12px;margin-bottom:8px;}
+.eyebrow{font-family:'Syne',ui-sans-serif,system-ui;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;}
+.axis-label{font-family:'Syne',ui-sans-serif,system-ui;font-weight:600;font-size:13px;color:var(--ink);}
+.rationale{background:#fff;border-left:3px solid var(--accent);padding:10px 14px;margin:16px 0;border-radius:0 8px 8px 0;}
+.matrix-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;}
+@media (max-width:560px){.matrix-wrap{grid-template-columns:1fr;}}
+.quad{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;cursor:pointer;transition:box-shadow 0.15s;}
+.quad:hover{box-shadow:0 2px 10px rgba(0,0,0,0.06);}
+.quad.relevant{border:2px solid var(--accent);box-shadow:0 2px 12px rgba(26,0,204,0.1);}
+.quad-poles{font-family:'Syne',ui-sans-serif,system-ui;font-weight:600;font-size:13px;margin-bottom:8px;}
+.quad .plus{color:var(--accent);}
+.quad-badge{display:inline-block;font-family:'Syne',ui-sans-serif,system-ui;font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:20px;padding:3px 10px;margin-bottom:8px;}
+.quad-narrative{display:none;color:#333;}
+.quad.open .quad-narrative,.quad.relevant .quad-narrative{display:block;}
+</style>
+</head>
+<body>
+<h1>Scenarios &amp; Stress Testing</h1>
+<div class="subtitle">Low-probability, high-impact variables — a 2&times;2 matrix for this week (built 07 DEC 2026). Tap any quadrant to read it.</div>
+
+<div class="eyebrow">This week's variables</div>
+<div><span class="axis-label">Biodiversity and Earth-System Tipping Points</span> &times; <span class="axis-label">Taiwan Strait Conflict</span></div>
+
+<p class="rationale"><b>Why this quadrant, this week:</b> Bank Nifty at 10-year highs while services credit surges 28.3% YoY and capex broadens across commodities-intensive sectors (iron ore +75% MoM, copper rising 3 of 5) prices a stable, expanding India; Quadrant 2 (Tipping Cascade + Kinetic Conflict) is the scenario that would most violently invalidate this pricing — monsoon disruption would crater agricultural credit (already decelerating at 10.6%) and rural demand, while Indo-Pacific conflict would halt chip imports and crash the tech/electronics capex cycle now driving IIP capital goods at 16.9% YoY, forcing a simultaneous credit and demand shock that current valuations do not reflect.</p>
+
+<div class="matrix-wrap">
+<div class="quad" data-index="0">
+      <div class="quad-poles">Earth-System Tipping Cascade <span class="plus">+</span> Coercive Absorption Without Major War</div>
+      
+      <div class="quad-narrative">Monsoon disruption and groundwater collapse coincide with a China-dominated Indo-Pacific where Taiwan's absorption is fait accompli and US attention is fractured. India faces a dual squeeze: agricultural stress from climate tipping points hits precisely when geopolitical realignment forces higher Quad-aligned defence spending and supply-chain diversification away from China, leaving fewer fiscal resources for climate adaptation and rural support. The 'China+1' chip-fab push becomes urgent but competes for capital against monsoon-resilience infrastructure and groundwater recharge programs that rural India desperately needs.</div>
+    </div>
+<div class="quad relevant" data-index="1">
+      <div class="quad-poles">Earth-System Tipping Cascade <span class="plus">+</span> Kinetic US-China Conflict Over Taiwan</div>
+      <div class="quad-badge">This week’s spotlight</div>
+      <div class="quad-narrative">Cascading ecosystem collapse (monsoon disruption, glacial melt, groundwater depletion) unfolds in parallel with a hot US-China war that shatters global supply chains, crashes shipping through the Indo-Pacific, and forces India into an acute non-alignment crisis. Agricultural productivity collapses from climate stress while food and energy imports become prohibitively expensive or unavailable; India's tech and electronics sectors seize from chip shortages; and geopolitical pressure forces India to choose sides, fracturing its strategic autonomy. The combination is a civilisational stress test: climate tipping meets kinetic conflict meets forced alignment, all at once.</div>
+    </div>
+<div class="quad" data-index="2">
+      <div class="quad-poles">Managed Stabilization / Nature-Positive Rebound <span class="plus">+</span> Coercive Absorption Without Major War</div>
+      
+      <div class="quad-narrative">Successful ecosystem restoration and biodiversity-credit markets flourish as China consolidates Taiwan without major war, creating a stable geopolitical frame for long-term green-finance flows and 'China+1' semiconductor-fab investment. India benefits from both: reforestation and water-table recovery reduce agricultural vulnerability and unlock carbon-credit revenue; simultaneously, a non-kinetic Taiwan resolution allows India to deepen Quad partnerships and attract chip-fab FDI without the disruption of open conflict. Green finance and strategic positioning reinforce each other, enabling India to grow capex and capex-linked credit without the climate-tipping-point or conflict-shock headwinds.</div>
+    </div>
+<div class="quad" data-index="3">
+      <div class="quad-poles">Managed Stabilization / Nature-Positive Rebound <span class="plus">+</span> Kinetic US-China Conflict Over Taiwan</div>
+      
+      <div class="quad-narrative">Nature-positive rebound and ecosystem restoration succeed in stabilizing monsoon and water systems, but a hot US-China war over Taiwan still crashes global supply chains and forces India into a non-alignment crisis. India's improved agricultural resilience and water security provide a buffer against the worst climate-shock scenarios, but geopolitical fracture, chip-supply collapse, and forced alignment still disrupt tech exports, energy costs, and strategic autonomy. The climate resilience buys time and reduces one category of stress, but does not insulate India from the kinetic-conflict shock; the two variables interact orthogonally rather than reinforcing.</div>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.quad').forEach(q => {
+  q.addEventListener('click', () => q.classList.toggle('open'));
+});
+</script>
+</body>
+</html>

@@ -1,11 +1,6 @@
 {
   "history": [
     {
-      "date": "2026-10-07",
-      "theme": "GLOBAL LIQUIDITY",
-      "title": "Fed Tightening Cycle Resumes; Carry Unwind Risk"
-    },
-    {
       "date": "2026-10-08",
       "theme": "GLOBAL LIQUIDITY",
       "title": "Fed Tightening, BOJ Hiking, Carry Unwind Risk"
@@ -297,6 +292,11 @@
     },
     {
       "date": "2026-12-10",
+      "theme": "OIL / COMMODITY RISK",
+      "title": "Fuel Inflation Spike Threatens RBI's Pause"
+    },
+    {
+      "date": "2026-12-11",
       "theme": "OIL / COMMODITY RISK",
       "title": "Fuel Inflation Spike Threatens RBI's Pause"
     }

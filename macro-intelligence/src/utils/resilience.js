@@ -12,7 +12,8 @@
  *   retryDelaysFor(kind)         — backoff schedule per error class
  *   preflightModelCheck()        — 1-token call so a dead key/empty balance fails fast
  *   alreadyPublished(isoDate)    — makes the second (retry) cron a no-op after success
- *   sendFailureAlert(...)        — Telegram message with the fix, not just the error
+ *   sendFailureAlert(...)        — Telegram message with the fix, not just the error;
+ *                                  budget-cap alerts also go to email (see email-alert.js)
  */
 
 import { readFileSync, existsSync } from 'fs';
@@ -131,17 +132,25 @@ const FIX_FOR = {
   git:        'Could not push to GitHub. Check the GH_PAT secret has not expired.',
   truncated:  'A model response hit its output cap even after one retry at a higher cap. Raise the agent\'s max_tokens (named in the reason) or shorten its requested output.',
   validation: 'Validator rejected the edition. Open the run log; the rule that fired is named in the first ✗ line.',
-  budget:     'Monthly budget cap reached. Raise the cap in cost-ledger config or wait for the new month.',
+  budget:     'This is the monthly cost cap, not a crash — nothing is broken. Raise MONTHLY_BUDGET_USD in src/utils/cost-ledger.js, or wait for next month\'s reset.',
   unknown:    'Open the run log for the stack trace.',
 };
 
 /**
  * Build the Telegram alert text. Pure so the pre-flight suite can pin it.
+ *
+ * Budget gets its own header and emoji instead of the generic "run FAILED"
+ * — it is the cost guard stopping a spend on purpose, not an outage, and
+ * the message should read that way at a glance instead of paging someone
+ * for a problem that doesn't exist.
  */
 export function formatFailureAlert({ dateStr, kind, reason, runUrl, phase }) {
   const k = kind && FIX_FOR[kind] ? kind : 'unknown';
+  const header = k === 'budget'
+    ? `💰 <b>MacroIntelligence — budget cap reached (${dateStr})</b>`
+    : `🚨 <b>MacroIntelligence run FAILED — ${dateStr}</b>`;
   const lines = [
-    `🚨 <b>MacroIntelligence run FAILED — ${dateStr}</b>`,
+    header,
     phase ? `Phase: ${phase}` : null,
     `Cause: <code>${escapeTg(String(reason || 'unknown').slice(0, 300))}</code>`,
     '',
@@ -156,22 +165,59 @@ function escapeTg(s) {
 }
 
 /**
+ * Build the budget-cap email (Resend, see email-alert.js). Pure so the
+ * pre-flight suite can pin it without a network call. Separate from the
+ * Telegram text on purpose: the subject line alone must say "this is the
+ * cost cap, not an outage" for someone triaging from a phone notification.
+ */
+export function formatBudgetAlertEmail({ dateStr, reason, runUrl }) {
+  const subject = `MacroIntelligence: budget cap reached — ${dateStr} (not an outage)`;
+  const html = [
+    '<p><strong>This is the monthly cost cap, not an outage.</strong> Nothing is broken — the pipeline stopped itself before spending past its budget.</p>',
+    `<p>${escapeHtml(String(reason || 'unknown'))}</p>`,
+    '<p>Raise <code>MONTHLY_BUDGET_USD</code> in <code>src/utils/cost-ledger.js</code>, or wait for next month\'s reset.</p>',
+    runUrl ? `<p><a href="${runUrl}">Open run log</a></p>` : '',
+  ].filter(Boolean).join('\n');
+  return { subject, html };
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/**
  * Send the alert. Never throws — a failing alert on the failure path
- * must not mask the original error.
+ * must not mask the original error. Telegram covers every kind; budget
+ * additionally emails (see email-alert.js) — the one failure class that
+ * isn't a bug or outage gets its own calmer channel.
  */
 export async function sendFailureAlert({ dateStr, kind, reason, runUrl, phase }) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return false;
-  try {
-    const { sendMessage } = await import('../../agents/Infrastructure/TelegramPublisher/skills/telegram-api.js');
-    await sendMessage(token, chatId, formatFailureAlert({ dateStr, kind, reason, runUrl, phase }));
-    console.log('  📣 Failure alert sent to Telegram');
-    return true;
-  } catch (err) {
-    console.warn(`  ⚠ Could not send failure alert: ${err.message}`);
-    return false;
+  let telegramSent = false;
+  if (token && chatId) {
+    try {
+      const { sendMessage } = await import('../../agents/Infrastructure/TelegramPublisher/skills/telegram-api.js');
+      await sendMessage(token, chatId, formatFailureAlert({ dateStr, kind, reason, runUrl, phase }));
+      console.log('  📣 Failure alert sent to Telegram');
+      telegramSent = true;
+    } catch (err) {
+      console.warn(`  ⚠ Could not send failure alert: ${err.message}`);
+    }
   }
+
+  if (kind === 'budget') {
+    try {
+      const { sendEmailAlert } = await import('./email-alert.js');
+      const { subject, html } = formatBudgetAlertEmail({ dateStr, reason, runUrl });
+      const emailed = await sendEmailAlert({ subject, html });
+      if (emailed) console.log('  📧 Budget alert emailed');
+    } catch (err) {
+      console.warn(`  ⚠ Could not send budget email alert: ${err.message}`);
+    }
+  }
+
+  return telegramSent;
 }
 
 /** GitHub Actions exposes these; empty locally. */

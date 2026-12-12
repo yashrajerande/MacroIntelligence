@@ -54,6 +54,8 @@ GitHub Actions (06:00 IST daily)
 | `SUPABASE_SERVICE_KEY` | Supabase service_role key (server-side only) |
 | `FRED_API_KEY` | FRED API key (free, stlouisfed.org) |
 | `GH_PAT` | GitHub PAT with repo write scope |
+| `RESEND_API_KEY` | Resend API key — optional; without it, budget-cap alerts just skip the email and still go to Telegram |
+| `ALERT_EMAIL` | Address budget-cap alerts email to (only used with `RESEND_API_KEY`) |
 
 4. **Add template**: Place `macro-intelligence-light.html` in `template/`
 5. **Push** to GitHub. The daily cron runs at 00:30 UTC (06:00 IST).
@@ -169,5 +171,6 @@ Re-runs on the same date are idempotent.
 | Git push fails | Verify `GH_PAT` has repo write scope. Check if branch is protected. |
 | LLM returns no JSON | Check Anthropic API status. The `<<<JSON>>>` extraction may need the raw response logged. |
 | Cost higher than expected | Check `logs/*.json` for token counts per agent. Sonnet agents are the main cost. |
+| "💰 budget cap reached" alert | Not a bug — the monthly cost cap tripped (also emailed if `RESEND_API_KEY`/`ALERT_EMAIL` are set). Raise `MONTHLY_BUDGET_USD` in `src/utils/cost-ledger.js` or wait for next month's reset. A "🚨 run FAILED" alert means something else actually broke. |
 
 Failure logs are uploaded as GitHub Actions artifacts (7-day retention).

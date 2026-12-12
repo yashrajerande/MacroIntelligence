@@ -19,7 +19,7 @@ import { computeImpulse, classifyQuadrant, QUADRANT_LABELS } from './src/utils/c
 import { MARKET_SLUGS, RE_SLUGS, LEVERAGE_SLUGS, NON_TRADING_MAX_AGE_DAYS, readCache, getCachedIndicators, migrateCacheStamps, backfillFromCache, healFutureVintages } from './src/utils/data-cache.js';
 import { isVintageInFuture } from './src/utils/vintage.js';
 import { scanBannedNames, scrubBannedNames, scrubReaderSurfaces } from './src/utils/banned-names.js';
-import { classifyModelError, isTerminalModelError, retryDelaysFor, preflightModelCheck, alreadyPublished, formatFailureAlert } from './src/utils/resilience.js';
+import { classifyModelError, isTerminalModelError, retryDelaysFor, preflightModelCheck, alreadyPublished, formatFailureAlert, formatBudgetAlertEmail } from './src/utils/resilience.js';
 import { writeFileSync as writeTmp, mkdtempSync } from 'fs';
 import { tmpdir } from 'os';
 import { LeverageAnalyzer } from './agents/Analysis/LeverageAnalyzer/analyze.js';
@@ -1316,20 +1316,57 @@ assert(rankedDup.runnerUp.title === 'Different one',
   assert(!/<script/.test(formatFailureAlert({ dateStr: 'x', kind: 'unknown', reason: '<script>alert(1)</script>' })), `Alert must escape the error text`);
   assert(formatFailureAlert({ dateStr: 'x', kind: 'not-a-kind', reason: 'r' }).includes('Open the run log'), `Unknown kinds fall back to the generic fix`);
 
+  // Budget alerts must read as "cost guard, not an outage" — the 12 DEC
+  // 2026 incident was a false "FAILED" alarm on a free no-op retry that
+  // happened to land after the budget was already exhausted.
+  const budgetAlert = formatFailureAlert({ dateStr: '12 DEC 2026', kind: 'budget', reason: 'Monthly spend $4.94 exceeds $5 cap', runUrl: 'https://github.com/x/y/actions/runs/1' });
+  assert(budgetAlert.includes('💰') && budgetAlert.includes('budget cap reached (12 DEC 2026)') && !budgetAlert.includes('run FAILED'),
+    `Budget alert must use its own calm header, not the generic "run FAILED"`);
+  assert(budgetAlert.includes('not a crash') && budgetAlert.includes('MONTHLY_BUDGET_USD'), `Budget alert's fix text must say it isn't a crash and name the real knob`);
+
+  const budgetEmail = formatBudgetAlertEmail({ dateStr: '12 DEC 2026', reason: 'Monthly spend $4.94 exceeds $5 cap', runUrl: 'https://github.com/x/y/actions/runs/1' });
+  assert(budgetEmail.subject.includes('not an outage') && budgetEmail.subject.includes('12 DEC 2026'),
+    `Budget email subject alone must say it's not an outage (triage from a phone notification)`);
+  assert(budgetEmail.html.includes('not an outage') && budgetEmail.html.includes('Monthly spend $4.94 exceeds $5 cap') && budgetEmail.html.includes('MONTHLY_BUDGET_USD'),
+    `Budget email body must carry the reason and the fix`);
+  assert(!/<script/.test(formatBudgetAlertEmail({ dateStr: 'x', reason: '<script>alert(1)</script>' }).html), `Budget email must escape the error text too`);
+
   // Wiring: every exit path alerts; Supabase is non-fatal; fetchers fall back to cache
   const orchSrc = readFileSync(join(__dirname, 'agents', 'CEO', 'orchestrate.js'), 'utf8');
   assert((orchSrc.match(/sendFailureAlert\(/g) || []).length >= 5, `Budget, pre-flight, validation, Supabase and the catch-all must each alert`);
   assert(orchSrc.includes('preflightModelCheck()') && orchSrc.indexOf('preflightModelCheck()') < orchSrc.indexOf("logger.phase('DataIntelligence')"),
     `Pre-flight must run before any agent spends`);
   assert(orchSrc.includes("process.env.FORCE_RERUN !== 'true' && alreadyPublished(isoDate)"), `Retry window must be a no-op after a successful 03:00 run unless forced`);
+  // The 12 DEC 2026 incident, exactly: a free no-op retry must never be
+  // able to reach the budget guard and get reported as a failure.
+  assert(orchSrc.indexOf('alreadyPublished(isoDate)') < orchSrc.indexOf('checkBudget(isoDate)'),
+    `Retry-window no-op must be checked BEFORE the budget guard, or an exhausted budget turns a free no-op into a false "FAILED" alert`);
   assert(/catch \(err\) \{\s*console\.warn\(`  ⚠ SupabaseWriter failed \(non-fatal/.test(orchSrc), `SupabaseWriter must be non-fatal`);
   assert((orchSrc.match(/fetchOrCached\(/g) || []).length >= 4, `Macro, RE and Leverage fetchers must fall back to cache when the model is down`);
+
+  // Email wiring: budget is the only kind that emails; Telegram is best-effort
+  const resSrc = readFileSync(join(__dirname, 'src', 'utils', 'resilience.js'), 'utf8');
+  assert(resSrc.includes("kind === 'budget'") && resSrc.includes("await import('./email-alert.js')"),
+    `Only the budget kind may trigger the email channel`);
+  assert(/let telegramSent = false;[\s\S]{0,1000}return telegramSent;/.test(resSrc),
+    `A failed Telegram send must not stop the budget email from being attempted`);
+
   const wf = readFileSync(join(__dirname, '..', '.github', 'workflows', 'daily-dashboard.yml'), 'utf8');
   assert(wf.includes("cron: '30 21 * * *'") && wf.includes("cron: '30 23 * * *'"), `Workflow must schedule the edition AND a retry window`);
   assert(wf.includes("FORCE_RERUN:          ${{ github.event_name == 'workflow_dispatch' }}"), `Manual runs must force a rerun`);
   assert(wf.includes('name: Alert on failure') && wf.includes('if: failure()') && wf.includes('api.telegram.org'), `Workflow-level failures must alert Telegram`);
+  assert(wf.includes('RESEND_API_KEY:      ${{ secrets.RESEND_API_KEY }}') && wf.includes('ALERT_EMAIL:         ${{ secrets.ALERT_EMAIL }}'),
+    `Daily workflow must pass the email secrets through to the pipeline`);
   const keepAliveCurl = (wf.match(/curl -sf "\$SUPABASE_URL[^\n]*/) || [''])[0];
   assert(keepAliveCurl.includes('dashboard_runs?select=run_date') && !keepAliveCurl.includes('run_metadata'), `Keep-alive must query a table that exists`);
+
+  const manualWf = readFileSync(join(__dirname, '..', '.github', 'workflows', 'manual-trigger.yml'), 'utf8');
+  assert(manualWf.includes('RESEND_API_KEY:      ${{ secrets.RESEND_API_KEY }}') && manualWf.includes('ALERT_EMAIL:         ${{ secrets.ALERT_EMAIL }}'),
+    `Manual-trigger workflow must pass the email secrets through too`);
+
+  const congWf = readFileSync(join(__dirname, '..', '.github', 'workflows', 'conglomerates-monthly.yml'), 'utf8');
+  assert(congWf.includes('RESEND_API_KEY:          ${{ secrets.RESEND_API_KEY }}') && congWf.includes('ALERT_EMAIL:             ${{ secrets.ALERT_EMAIL }}'),
+    `ConglomeratesTracker's monthly run shares the same budget cap, so it must pass the email secrets too`);
 }
 
 // --- Cost Ledger: the exact mechanism behind the 31 OCT 2026 "Budget

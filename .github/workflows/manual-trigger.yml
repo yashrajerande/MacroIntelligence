@@ -66,6 +66,8 @@ jobs:
           OPENAI_API_KEY:      ${{ secrets.OPENAI_API_KEY }}
           TELEGRAM_BOT_TOKEN:  ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:    ${{ secrets.TELEGRAM_CHAT_ID }}
+          RESEND_API_KEY:      ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL:         ${{ secrets.ALERT_EMAIL }}
           RABBIT_HOLE_URL:     ${{ secrets.RABBIT_HOLE_URL }}
           DATE_OVERRIDE:        ${{ inputs.run_date }}
           SKIP_SUPABASE:        ${{ inputs.skip_supabase }}

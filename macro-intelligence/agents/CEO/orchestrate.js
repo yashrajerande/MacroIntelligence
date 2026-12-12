@@ -128,6 +128,24 @@ async function run() {
   };
 
   try {
+    // ── RETRY-WINDOW GUARD ──────────────────────────────────────────
+    // The workflow fires at 03:00 IST and again at 05:00 IST. The second
+    // firing exists to recover from a transient failure; when the first
+    // one already published today's edition it must do nothing (and pay
+    // nothing). Manual runs set FORCE_RERUN so a human can always re-run.
+    //
+    // This must run BEFORE the budget guard below. A free no-op is still
+    // a no-op even when the month's budget happens to be exhausted — it
+    // must never be reported as a budget failure (that actually happened
+    // once: the 05:00 retry fired after 03:00 had already published,
+    // tripped the budget cap first, and sent a false "FAILED" alert for
+    // a run that had nothing left to do).
+    if (process.env.FORCE_RERUN !== 'true' && alreadyPublished(isoDate)) {
+      console.log(`  ⏭ ${dateStr} edition is already published — nothing to do (retry window no-op)`);
+      logger.complete({ totalCostUSD: 0, skipped: 'already_published' });
+      process.exit(0);
+    }
+
     // ── BUDGET GUARD ────────────────────────────────────────────────
     const budget = checkBudget(isoDate);
     console.log(`  Budget: $${budget.month_spend_usd} spent / $${budget.budget_usd} cap · $${budget.remaining_usd} remaining`);
@@ -136,17 +154,6 @@ async function run() {
       await sendFailureAlert({ dateStr, kind: 'budget', reason: `Monthly spend $${budget.month_spend_usd} exceeds $${budget.budget_usd} cap`, runUrl: currentRunUrl(), phase: 'Budget guard' });
       logger.fail('Monthly budget cap reached');
       process.exit(1);
-    }
-
-    // ── RETRY-WINDOW GUARD ──────────────────────────────────────────
-    // The workflow fires at 03:00 IST and again at 05:00 IST. The second
-    // firing exists to recover from a transient failure; when the first
-    // one already published today's edition it must do nothing (and pay
-    // nothing). Manual runs set FORCE_RERUN so a human can always re-run.
-    if (process.env.FORCE_RERUN !== 'true' && alreadyPublished(isoDate)) {
-      console.log(`  ⏭ ${dateStr} edition is already published — nothing to do (retry window no-op)`);
-      logger.complete({ totalCostUSD: 0, skipped: 'already_published' });
-      process.exit(0);
     }
 
     // ── MODEL PRE-FLIGHT ────────────────────────────────────────────

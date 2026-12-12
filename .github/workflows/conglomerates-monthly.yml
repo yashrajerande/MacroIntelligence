@@ -66,6 +66,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY:       ${{ secrets.ANTHROPIC_API_KEY }}
           GH_PAT:                  ${{ secrets.GH_PAT }}
+          RESEND_API_KEY:          ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL:             ${{ secrets.ALERT_EMAIL }}
           CYCLE_OVERRIDE:          ${{ inputs.cycle_override }}
           SKIP_GIT_PUSH:           ${{ inputs.skip_git_push }}
           FORCE_REFRESH:           ${{ inputs.force_refresh }}
